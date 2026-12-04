@@ -305,6 +305,46 @@ export const PROJECTS: Project[] = [
         demo: 'https://saristoreinventory.gt.tc/',
         source: null,
     },
+    {
+        id: 'migcanaway',
+        title: 'Barangay Migcanaway Resident Survey',
+        tag: 'Web App',
+        image: 'assets/migcanaway.png',
+        summary: 'A resident survey and assistance tracking system for Barangay Migcanaway, Tangub City, with a public survey page and an admin dashboard.',
+        fit: 'contain',
+        about: 'Barangay Migcanaway Resident Survey is a web-based system that helps the barangay keep its resident records updated. Residents can take the survey online and check the status of their submission from the public home page, while barangay staff log in to an admin dashboard to review residents, record assistance given, read summary reports and export the data. The survey captures name, birthday, sex, civil status, work, purok, PWD status and the kind of help a household needs, so aid such as food packs, medical help, cash aid and livelihood support can be tracked fairly per purok. The React frontend talks to a Laravel API, and the barangay can back up and restore the database from inside the app.',
+        stack: ['React', 'Vite', 'Tailwind CSS', 'Laravel', 'PHP', 'SQLite'],
+        backend: {
+            name: 'Laravel API + SQLite',
+            description: 'The Laravel backend serves a REST API secured with Laravel Sanctum token authentication. Residents and their assistance records are stored in SQLite through migrations, with form requests validating every submission and resources shaping the JSON the React app reads.',
+            points: [
+                'Sanctum token login for barangay staff',
+                'Residents and assistance records with validation and cascading deletes',
+                'Dashboard and reports endpoints with per-purok summaries',
+                'CSV export of residents',
+                'In-app database backup, download and restore',
+            ],
+        },
+        meta: [
+            { label: 'Type', value: 'Web App' },
+            { label: 'Role', value: 'Design & Development' },
+            { label: 'Focus', value: 'Resident survey and aid tracking' },
+            { label: 'Backend', value: 'Laravel + SQLite' },
+        ],
+        features: [
+            'Public home page with Take the Survey and Check Status',
+            'Resident survey form with automatic age from birthday',
+            'Purok-based records across 5 puroks',
+            'Admin dashboard, residents list and reports summary',
+            'Assistance records per resident (program, item, amount, date)',
+            'Needs tracking: Food Pack, Medical, Cash Aid, Livelihood',
+            'CSV export of resident data',
+            'Database backup and restore from the app',
+            'Responsive layout for phone and desktop',
+        ],
+        demo: null,
+        source: null,
+    },
 ]
 
 export function getProject(id: string): Project | null {

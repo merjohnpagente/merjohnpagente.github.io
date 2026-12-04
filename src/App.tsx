@@ -471,6 +471,23 @@ function App() {
                         <a href="https://saristoreinventory.gt.tc/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
                     </div>
                 </article>
+
+                <article className="work-card" data-category="web" data-reveal>
+                    <div className="work-card__thumb">
+                        <img src="assets/migcanaway.png" alt="Barangay Migcanaway Resident Survey" loading="lazy" className="is-contain" />
+                        <div className="work-card__placeholder" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f97316" strokeWidth="1.5"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg>
+                            <span>Migcanaway</span>
+                        </div>
+                    </div>
+                    <span className="work-card__tag">Web App</span>
+                    <h3>Barangay Migcanaway Resident Survey</h3>
+                    <p>Resident survey and assistance tracking for Barangay Migcanaway, Tangub City. Public survey page plus an admin dashboard, built with React and Laravel.</p>
+                    <a className="work-about-link" href="#/project/migcanaway">
+                        <span>About this project</span>
+                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
+                    </a>
+                </article>
             </div>
         </section>
 
