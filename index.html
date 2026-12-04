@@ -12,9 +12,68 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;700&display=swap" rel="stylesheet">
 
+
+    <style>
+      /* Splash: inline so it paints before the app bundle. It exits by CSS alone,
+         so a failed script can never leave the page covered. */
+      .splash { display: none; }
+      html.splashing { overflow: hidden; background: #0a0a0a; }
+      html.splashing .splash {
+        position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1.5rem;
+        background: #0a0a0a; color: #f3ede1; font: 100 clamp(2rem, 8vw, 5rem)/1.1 Roboto, system-ui, sans-serif;
+        letter-spacing: .06em; cursor: pointer; clip-path: inset(0 0 0 0);
+        animation: splashLift .8s cubic-bezier(.76, 0, .24, 1) 1.7s forwards;
+      }
+      .splash__name { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .3em; padding: 0 1rem; }
+      .splash__word { display: flex; overflow: hidden; }
+      .splash__word + .splash__word { color: #f4913f; }
+      .splash__word i { font-style: normal; animation: splashLetter .8s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 40ms) both; }
+      .splash__line { width: min(260px, 60vw); height: 1px; background: #f4913f; transform-origin: left; animation: splashLine 1.5s cubic-bezier(.65, 0, .35, 1) .15s both; }
+      .splash__name, .splash__line { translate: 0 0; }
+      html.splashing .splash__inner { display: grid; justify-items: center; gap: 1.5rem; animation: splashOut .5s cubic-bezier(.7, 0, .84, 0) 1.6s forwards; }
+      @keyframes splashLetter { from { transform: translateY(110%); } }
+      @keyframes splashLine { from { transform: scaleX(0); } }
+      @keyframes splashOut { to { opacity: 0; transform: translateY(-40px); } }
+      @keyframes splashLift { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) {
+        .splash__word i, .splash__line, html.splashing .splash__inner { animation: none; }
+        html.splashing .splash { animation: splashFade .3s ease .6s forwards; }
+        @keyframes splashFade { to { opacity: 0; visibility: hidden; } }
+      }
+    </style>
+    <script>
+      // Show once per browser tab session; skip direct links to a project or section.
+      (function () {
+        try {
+          if (location.hash && location.hash !== '#top') return;
+          if (sessionStorage.getItem('splashSeen')) return;
+          sessionStorage.setItem('splashSeen', '1');
+        } catch (e) {}
+        document.documentElement.classList.add('splashing');
+      })();
+    </script>
   </head>
   <body>
+    <div class="splash" id="splash" aria-hidden="true">
+      <div class="splash__inner">
+        <div class="splash__name"><span class="splash__word"><i style="--i:0">M</i><i style="--i:1">E</i><i style="--i:2">R</i><i style="--i:3">J</i><i style="--i:4">O</i><i style="--i:5">H</i><i style="--i:6">N</i></span><span class="splash__word"><i style="--i:7">P</i><i style="--i:8">A</i><i style="--i:9">G</i><i style="--i:10">E</i><i style="--i:11">N</i><i style="--i:12">T</i><i style="--i:13">E</i></span></div>
+        <div class="splash__line"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      (function () {
+        var root = document.documentElement, splash = document.getElementById('splash');
+        function done() { root.classList.remove('splashing'); splash.remove(); removeEventListener('keydown', done); }
+        if (!root.classList.contains('splashing')) { splash.remove(); return; }
+        // Release the hero entrance as the curtain starts to lift.
+        var reveal = setTimeout(function () { root.classList.add('splash-lifting'); }, 1750);
+        splash.addEventListener('animationend', function (e) { if (e.target === splash) done(); });
+        splash.addEventListener('click', function () { clearTimeout(reveal); done(); });
+        addEventListener('keydown', done);
+        setTimeout(done, 3200);
+      })();
+    </script>
   </body>
 </html>

@@ -237,7 +237,21 @@
     document.addEventListener('change', function (event) {
         var t = event.target;
         if (t && t.name === 'filter' && t.type === 'radio') {
-            applyFilter(t.value);
+            if (reduceMotion || !document.startViewTransition) {
+                applyFilter(t.value);
+                return;
+            }
+            // Name each card only for this transition so they glide to their new slots.
+            var cards = document.querySelectorAll('.work-card');
+            Array.prototype.forEach.call(cards, function (card, i) {
+                card.style.viewTransitionName = 'card-' + i;
+            });
+            document.startViewTransition(function () { applyFilter(t.value); })
+                .finished.finally(function () {
+                    Array.prototype.forEach.call(cards, function (card) {
+                        card.style.viewTransitionName = '';
+                    });
+                });
         }
     });
 

@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { withTransition } from './motion'
 import scriptRaw from './script.js?raw'
 import ProjectPage, { MissingProject } from './ProjectPage'
 import { ArrowRightIcon } from './icons'
@@ -15,7 +17,42 @@ function App() {
   const project = projectId ? getProject(projectId) : null
 
   useEffect(() => {
-    const onHashChange = () => setHash(window.location.hash)
+    let current = window.location.hash
+    const onHashChange = () => {
+      const next = window.location.hash
+      const from = getProjectId(current)
+      const to = getProjectId(next)
+      current = next
+
+      // Plain section anchors keep the browser's smooth scroll.
+      if (from === to) {
+        setHash(next)
+        return
+      }
+
+      // The card thumbnail and the project image share one name, so one morphs into the other.
+      const thumb = (id: string | null) =>
+        id ? document.querySelector<HTMLElement>(`a[href="#/project/${CSS.escape(id)}"]`)
+              ?.closest('.work-card')?.querySelector<HTMLElement>('.work-card__thumb') ?? null : null
+      const leaving = thumb(to)
+      leaving?.style.setProperty('view-transition-name', 'project-media')
+      let returning: HTMLElement | null = null
+
+      withTransition(
+        () => {
+          leaving?.style.removeProperty('view-transition-name')
+          flushSync(() => setHash(next))
+          if (to) {
+            window.scrollTo({ top: 0, behavior: 'instant' })
+          } else {
+            document.getElementById(next.slice(1))?.scrollIntoView({ behavior: 'instant' })
+            returning = thumb(from)
+            returning?.style.setProperty('view-transition-name', 'project-media')
+          }
+        },
+        () => returning?.style.removeProperty('view-transition-name'),
+      )
+    }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
@@ -23,7 +60,7 @@ function App() {
   useEffect(() => {
     if (project) {
       document.title = `${project.title} | Merjohn Pagente`
-      window.scrollTo(0, 0)
+      window.scrollTo({ top: 0, behavior: 'instant' })
       return
     }
 
