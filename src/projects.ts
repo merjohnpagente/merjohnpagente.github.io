@@ -99,7 +99,7 @@ export const PROJECTS: Project[] = [
     {
         id: 'classcast',
         title: 'ClassCast',
-        tag: 'Offline App',
+        tag: 'Website',
         image: 'assets/classcast.png',
         summary: 'Offline classroom casting: turn a phone or laptop into a local server and keep every student on the same page, with no internet.',
         about: "ClassCast is an offline classroom casting platform. The teacher's phone or laptop becomes the classroom server: students join over the same Wi-Fi or hotspot and follow the presentation live. It opens real PDF, PowerPoint, Word, Excel, image and video files, and keeps every screen on the same page without an internet connection or an account. The goal was to make classroom technology work in rooms where the Wi-Fi is weak or unavailable.",
