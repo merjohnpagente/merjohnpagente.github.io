@@ -308,6 +308,8 @@ function App() {
                 <label htmlFor="f-all" className="filter-btn">All</label>
                 <input type="radio" name="filter" id="f-web" value="web" />
                 <label htmlFor="f-web" className="filter-btn">Web Apps</label>
+                <input type="radio" name="filter" id="f-mobile" value="mobile" />
+                <label htmlFor="f-mobile" className="filter-btn">Mobile Apps</label>
                 <input type="radio" name="filter" id="f-website" value="website" />
                 <label htmlFor="f-website" className="filter-btn">Websites</label>
                 <input type="radio" name="filter" id="f-design" value="design" />
@@ -352,7 +354,27 @@ function App() {
                     </div>
                 </article>
 
-                <article className="work-card" data-category="web" data-reveal>
+                <article className="work-card" data-category="mobile" data-reveal>
+                    <div className="work-card__thumb">
+                        <img src="assets/fitcore-app.png" alt="FitCore GMS Mobile App" loading="lazy" className="is-contain" />
+                        <div className="work-card__placeholder" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f4913f" strokeWidth="1.5"><rect x="6" y="4" width="12" height="14" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+                            <span>FitCore GMS Mobile App</span>
+                        </div>
+                    </div>
+                    <span className="work-card__tag">Mobile App</span>
+                    <h3>FitCore GMS Mobile App</h3>
+                    <p>The Android app for FitCore. Members show a daily-rotating check-in QR, renew by GCash and track workouts; staff scan the door and confirm payments.</p>
+                    <a className="work-about-link" href="#/project/fitcore-app">
+                        <span>About this project</span>
+                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
+                    </a>
+                    <div className="work-card__links">
+                        <a href="https://github.com/merjohnpagente/fitcore-android/releases/latest" target="_blank" rel="noopener" className="btn-work">Download APK ↗</a>
+                    </div>
+                </article>
+
+                <article className="work-card" data-category="website" data-reveal>
                     <div className="work-card__thumb">
                         <img src="assets/classcast.png" alt="ClassCast" loading="lazy" />
                         <div className="work-card__placeholder" aria-hidden="true">
@@ -489,7 +511,7 @@ function App() {
                     </a>
                 </article>
 
-                <article className="work-card" data-category="web" data-reveal>
+                <article className="work-card" data-category="website" data-reveal>
                     <div className="work-card__thumb">
                         <img src="assets/trackmate.png" alt="Trackmate" loading="lazy" className="is-contain" />
                         <div className="work-card__placeholder" aria-hidden="true">

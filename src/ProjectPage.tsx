@@ -21,7 +21,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
                     <div className="project-hero__actions">
                         {project.demo && (
                             <a className="btn-resume btn-resume--solid" href={project.demo} target="_blank" rel="noopener">
-                                <span className="btn-resume__label">Live Demo</span>
+                                <span className="btn-resume__label">{project.demoLabel ?? 'Live Demo'}</span>
                                 <span className="btn-resume__arrow" aria-hidden="true"><ArrowUpRightIcon /></span>
                             </a>
                         )}

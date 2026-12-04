@@ -16,6 +16,7 @@ export type Project = {
     image: string
     summary: string
     fit?: 'contain' | 'cover'
+    demoLabel?: string
     about: string
     stack: string[]
     backend: ProjectBackend
@@ -94,6 +95,48 @@ export const PROJECTS: Project[] = [
             'Searchable tables so staff can find any record in seconds',
         ],
         demo: 'https://fitcoregyms.vercel.app',
+        source: null,
+    },
+    {
+        id: 'fitcore-app',
+        title: 'FitCore GMS Mobile App',
+        tag: 'Mobile App',
+        image: 'assets/fitcore-app.png',
+        summary: 'The Android app for the FitCore gym management system. Members show a daily-rotating check-in QR, renew by GCash and track workouts; staff scan the door and confirm payments.',
+        fit: 'contain',
+        about: "FitCore GMS Mobile is the Android companion to the FitCore gym management system, built with Flutter on the same Firebase data as the web app. A member opens it at the gym entrance to show a signed QR code that changes every day, checks when their plan expires, renews by GCash and logs workouts and body measurements. Front-desk staff use the same app to scan member QR codes, confirm payments and record walk-ins, while trainers handle session requests and the owner sees every branch. Each role gets its own set of tabs, and members stay in the branch they registered at. The look is dark and high-contrast with an electric lime accent, so the check-in code and membership status stay legible at arm's length.",
+        stack: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'Vercel Functions'],
+        backend: {
+            name: 'Firebase Auth + Cloud Firestore',
+            description: 'The app shares its data with the FitCore web system through Firebase Authentication and Cloud Firestore, so a payment confirmed on the phone appears in web billing straight away. Small serverless functions on Vercel check member QR codes and handle GCash proof uploads, and the Firestore cache keeps screens usable on slow connections.',
+            points: [
+                'Firebase Authentication with email and Google sign-in',
+                'Role-based access for admin, staff, trainer and member',
+                'Daily-rotating signed QR so screenshots cannot be reused',
+                'Branch-scoped staff and members across multiple gym branches',
+                'GCash payment with reference number and receipt upload',
+            ],
+        },
+        meta: [
+            { label: 'Type', value: 'Mobile App' },
+            { label: 'Role', value: 'Design & Development' },
+            { label: 'Focus', value: 'Gym operations on Android' },
+            { label: 'Platform', value: 'Android' },
+        ],
+        features: [
+            'Five-step onboarding with branch selection and Google sign-in',
+            'Daily-rotating check-in QR for members',
+            'Camera QR scanning for staff, with the reason shown when entry is blocked',
+            'Membership status: Active, Expiring Soon, Expired or pending payment',
+            'Renewal by GCash with reference number and receipt screenshot',
+            'Trainer session requests, accepted or declined by the trainer',
+            'Workout, goal and body-measurement tracking',
+            'Animated exercise library with looping demos',
+            'Owner overview of revenue and branch performance',
+            'Forgot-password flow with a 6-digit email code',
+        ],
+        demo: 'https://github.com/merjohnpagente/fitcore-android/releases/latest',
+        demoLabel: 'Download APK',
         source: null,
     },
     {

@@ -456,11 +456,13 @@ p { margin: 0; }
 .filter-bar input:focus-visible + .filter-btn { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
 .filter-bar:has(#f-all:checked) label[for="f-all"],
 .filter-bar:has(#f-web:checked) label[for="f-web"],
+.filter-bar:has(#f-mobile:checked) label[for="f-mobile"],
 .filter-bar:has(#f-website:checked) label[for="f-website"],
 .filter-bar:has(#f-design:checked) label[for="f-design"] {
     border-color: var(--gold); color: var(--gold-bright); background: rgba(209,98,31,.12);
 }
 #f-web:checked ~ .work-grid .work-card:not([data-category="web"]) { display: none; }
+#f-mobile:checked ~ .work-grid .work-card:not([data-category="mobile"]) { display: none; }
 #f-website:checked ~ .work-grid .work-card:not([data-category="website"]) { display: none; }
 #f-design:checked ~ .work-grid .work-card:not([data-category="design"]) { display: none; }
 
