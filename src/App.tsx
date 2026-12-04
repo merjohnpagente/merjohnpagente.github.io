@@ -199,7 +199,7 @@ function App() {
                 <div className="hero-line">TO MY</div>
                 <div className="hero-line hero-line--accent hero-line--long">PORTFOLIO</div>
             </div>
-            <h1 className="sr-only">Merjohn Pagente — Web Developer & Designer</h1>
+            <h1 className="sr-only">Merjohn Pagente, Web Developer & Designer</h1>
 
             <div className="hero-figure-wrap">
                 <img className="hero-figure" src="assets/hero.png" alt="Merjohn Pagente" fetchPriority="high" />
@@ -254,7 +254,7 @@ function App() {
                     <strong>BSCS student at Tangub City Global College</strong>, with a passion for
                     creating clean, modern, and functional websites and web applications. I specialize in
                     front-end development, crafting responsive and interactive user interfaces using HTML,
-                    CSS, and JavaScript. When I'm not coding, you'll find me gaming—whether it's diving
+                    CSS, and JavaScript. When I'm not coding, you'll find me gaming, whether it's diving
                     into competitive matches or exploring vast open worlds, gaming fuels my creativity and
                     problem-solving skills.
                 </p>
@@ -325,7 +325,7 @@ function App() {
                     </div>
                     <span className="work-card__tag">Web App</span>
                     <h3>SyncTimer</h3>
-                    <p>One shared countdown for every screen. The host runs the clock and everyone in the room sees the same time, synced live over Firebase — on the web or the Android app.</p>
+                    <p>One shared countdown for every screen. The host runs the clock and everyone in the room sees the same time, synced live over Firebase, on the web or the Android app.</p>
                     <a className="work-about-link" href="#/project/synctimer">
                         <span>About this project</span>
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
@@ -363,7 +363,7 @@ function App() {
                     </div>
                     <span className="work-card__tag">Offline App</span>
                     <h3>ClassCast</h3>
-                    <p>ClassCast is an offline classroom casting app. The teacher's phone or laptop becomes the local server; students join over the same Wi-Fi or hotspot and follow the lesson live — no internet, accounts or cloud required.</p>
+                    <p>ClassCast is an offline classroom casting app. The teacher's phone or laptop becomes the local server; students join over the same Wi-Fi or hotspot and follow the lesson live with no internet, accounts or cloud required.</p>
                     <a className="work-about-link" href="#/project/classcast">
                         <span>About this project</span>
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
@@ -426,7 +426,7 @@ function App() {
                     </div>
                     <span className="work-card__tag">Web App</span>
                     <h3>Gorilla Gym</h3>
-                    <p>Flutter-based gym management — Strength · Focus · Discipline. Manages members, billing, trainers, and check-ins.</p>
+                    <p>Flutter-based gym management. Strength · Focus · Discipline. Manages members, billing, trainers, and check-ins.</p>
                     <a className="work-about-link" href="#/project/gorilla-gym">
                         <span>About this project</span>
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
@@ -447,7 +447,7 @@ function App() {
                     </div>
                     <span className="work-card__tag">Web App</span>
                     <h3>Spotify</h3>
-                    <p>Spotify-inspired streaming UI — dark theme, browse / search / play with YouTube ad-free audio.</p>
+                    <p>Spotify-inspired streaming UI: dark theme, browse / search / play with YouTube ad-free audio.</p>
                     <a className="work-about-link" href="#/project/spotify">
                         <span>About this project</span>
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
@@ -468,7 +468,7 @@ function App() {
                 <span className="eyebrow" data-reveal>Contact me</span>
                 <h2 data-reveal>Let's build something <em>together.</em></h2>
                 <p className="connect-copy" data-reveal>
-                    Have a project, a role to fill, or just want to talk code? Drop a message below — I usually reply within a day.
+                    Have a project, a role to fill, or just want to talk code? Drop a message below. I usually reply within a day.
                 </p>
 
                 <div className="connect-grid" data-reveal>

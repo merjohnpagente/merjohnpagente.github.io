@@ -31,7 +31,7 @@ export const PROJECTS: Project[] = [
         title: 'SyncTimer',
         tag: 'Web App',
         image: 'assets/synctimer.png',
-        summary: 'One shared countdown for every screen — a host runs the clock and everyone in the room sees the same time, synced live.',
+        summary: 'One shared countdown for every screen. A host runs the clock and everyone in the room sees the same time, synced live.',
         about: "SyncTimer keeps one countdown identical across phones, laptops and tablets. The host creates a room, sets the clock and shares a room code, an invite link or a QR code; viewers join read-only and see large, easy-to-read digits from across the room. Only the host can control the timer, and that is enforced by database security rules rather than just hidden buttons. The same codebase ships as a website and as an Android app, so it works for workouts, classes, meetings and workshops alike.",
         stack: ['React', 'Vite', 'Firebase Realtime Database', 'Capacitor', 'CSS'],
         backend: {
@@ -67,7 +67,7 @@ export const PROJECTS: Project[] = [
         image: 'assets/fitcore.png',
         summary: 'A full gym management system with membership tracking, billing, class scheduling and trainer management.',
         fit: 'contain',
-        about: "A complete gym management system built to run the day-to-day operations of a fitness business in one place. Instead of juggling spreadsheets for members, classes and staff, everything lives inside a single dashboard — from the moment a new member signs up to the moment their plan needs renewing. Member profiles, membership plans, class schedules and trainer assignments stay connected, so front-desk staff can answer a question without opening five different tools. The interface was designed to be quick to scan, because gym staff usually work in a hurry between clients, and every extra click is a member waiting at the counter.",
+        about: "A complete gym management system built to run the day-to-day operations of a fitness business in one place. Instead of juggling spreadsheets for members, classes and staff, everything lives inside a single dashboard, from the moment a new member signs up to the moment their plan needs renewing. Member profiles, membership plans, class schedules and trainer assignments stay connected, so front-desk staff can answer a question without opening five different tools. The interface was designed to be quick to scan, because gym staff usually work in a hurry between clients, and every extra click is a member waiting at the counter.",
         stack: ['HTML5', 'CSS3', 'JavaScript', 'Firebase Auth', 'Cloud Firestore'],
         backend: {
             name: 'Firebase (Auth + Cloud Firestore)',
@@ -101,12 +101,12 @@ export const PROJECTS: Project[] = [
         title: 'ClassCast',
         tag: 'Offline App',
         image: 'assets/classcast.png',
-        summary: 'Offline classroom casting — turn a phone or laptop into a local server and keep every student on the same page, with no internet.',
+        summary: 'Offline classroom casting: turn a phone or laptop into a local server and keep every student on the same page, with no internet.',
         about: "ClassCast is an offline classroom casting platform. The teacher's phone or laptop becomes the classroom server: students join over the same Wi-Fi or hotspot and follow the presentation live. It opens real PDF, PowerPoint, Word, Excel, image and video files, and keeps every screen on the same page without an internet connection or an account. The goal was to make classroom technology work in rooms where the Wi-Fi is weak or unavailable.",
         stack: ['Flutter', 'Dart', 'Shelf', 'WebSocket', 'HTML/CSS/JS'],
         backend: {
             name: 'Dart Shelf server + WebSocket',
-            description: 'The host device runs a Dart Shelf HTTP server and pushes page changes to students over WebSocket. Everything stays on the local network — no cloud database, no accounts and no internet required.',
+            description: 'The host device runs a Dart Shelf HTTP server and pushes page changes to students over WebSocket. Everything stays on the local network, with no cloud database, no accounts and no internet required.',
             points: [
                 'Laptop-hosted Shelf HTTP + WebSocket server',
                 'REST endpoints for session state and shared documents',
@@ -203,7 +203,7 @@ export const PROJECTS: Project[] = [
         title: 'Gorilla Gym',
         tag: 'Web App',
         image: 'assets/gorillagym.png',
-        summary: 'Flutter-based gym management — Strength · Focus · Discipline. Manages members, billing, trainers and check-ins.',
+        summary: 'Flutter-based gym management. Strength · Focus · Discipline. Manages members, billing, trainers and check-ins.',
         about: 'A Flutter-based gym management app built around Strength · Focus · Discipline, covering the daily work of running a gym. Members, billing, trainers and check-ins all live in one place, so the front desk can handle a walk-in, a renewal and a trainer schedule without leaving the app. Built with Flutter, the same interface runs on web and mobile, which matters in a gym where staff move between a desk computer and a phone. The visual language is bold and high-contrast, matching the energy of the brand while keeping the data readable.',
         stack: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore'],
         backend: {
@@ -237,8 +237,8 @@ export const PROJECTS: Project[] = [
         title: 'Spotify',
         tag: 'Web App',
         image: 'assets/spotify.png',
-        summary: 'Spotify-inspired streaming UI — dark theme, browse, search and play ad-free audio from YouTube.',
-        about: 'A Spotify-inspired streaming interface with a dark theme, built to browse, search and play music with ad-free audio. The design follows the familiar streaming layout — a persistent sidebar for playlists, a main area for albums and tracks, and a player bar that stays within reach — so anyone who has used a music app already knows where everything is. Playback pulls audio through YouTube, which keeps the library large while avoiding ads. The result is a fast, familiar listening experience that focuses on the music instead of the interface.',
+        summary: 'Spotify-inspired streaming UI: dark theme, browse, search and play ad-free audio from YouTube.',
+        about: 'A Spotify-inspired streaming interface with a dark theme, built to browse, search and play music with ad-free audio. The design follows the familiar streaming layout: a persistent sidebar for playlists, a main area for albums and tracks, and a player bar that stays within reach, so anyone who has used a music app already knows where everything is. Playback pulls audio through YouTube, which keeps the library large while avoiding ads. The result is a fast, familiar listening experience that focuses on the music instead of the interface.',
         stack: ['Flutter', 'Dart', 'Node.js', 'Express', 'MongoDB', 'yt-dlp'],
         backend: {
             name: 'Node.js + Express + MongoDB',

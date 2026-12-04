@@ -228,7 +228,7 @@
                 msg.setAttribute('role', 'status');
                 grid.parentNode.insertBefore(msg, grid.nextSibling);
             }
-            msg.textContent = 'No ' + value + ' projects yet — check back soon.';
+            msg.textContent = 'No ' + value + ' projects yet. Check back soon.';
         } else if (msg) {
             msg.parentNode.removeChild(msg);
         }
