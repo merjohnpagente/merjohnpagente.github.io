@@ -348,7 +348,7 @@ export const PROJECTS: Project[] = [
     {
         id: 'trackmate',
         title: 'Trackmate',
-        tag: 'Mobile App',
+        tag: 'Website',
         image: 'assets/trackmate.png',
         summary: 'Consent-based live location sharing for Android. See the people you approve on a map, with battery level, online status and a history trail.',
         fit: 'contain',
@@ -366,7 +366,7 @@ export const PROJECTS: Project[] = [
             ],
         },
         meta: [
-            { label: 'Type', value: 'Mobile App' },
+            { label: 'Type', value: 'Website' },
             { label: 'Role', value: 'Design & Development' },
             { label: 'Focus', value: 'Consent-based location sharing' },
             { label: 'Platform', value: 'Android' },
@@ -382,7 +382,7 @@ export const PROJECTS: Project[] = [
             'In-app update banner for new versions',
             'Landing page with one-time GCash payment',
         ],
-        demo: 'https://trackmate.vercel.app',
+        demo: 'https://trackmatemjsdev.vercel.app/',
         source: null,
     },
 ]

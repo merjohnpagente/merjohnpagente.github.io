@@ -497,7 +497,7 @@ function App() {
                             <span>Trackmate</span>
                         </div>
                     </div>
-                    <span className="work-card__tag">Mobile App</span>
+                    <span className="work-card__tag">Website</span>
                     <h3>Trackmate</h3>
                     <p>Consent-based live location sharing for Android. See the people you approve on a map with battery level, online status and a history trail.</p>
                     <a className="work-about-link" href="#/project/trackmate">
@@ -505,7 +505,7 @@ function App() {
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
                     </a>
                     <div className="work-card__links">
-                        <a href="https://trackmate.vercel.app" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
+                        <a href="https://trackmatemjsdev.vercel.app/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
                     </div>
                 </article>
             </div>
