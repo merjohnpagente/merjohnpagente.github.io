@@ -345,6 +345,46 @@ export const PROJECTS: Project[] = [
         demo: null,
         source: null,
     },
+    {
+        id: 'trackmate',
+        title: 'Trackmate',
+        tag: 'Mobile App',
+        image: 'assets/trackmate.png',
+        summary: 'Consent-based live location sharing for Android. See the people you approve on a map, with battery level, online status and a history trail.',
+        fit: 'contain',
+        about: 'Trackmate lets you share your live location with the people you approve and see theirs on a map, with battery level, online status and a history trail. Nothing is shared without consent: you invite someone by email, they accept or decline, and either side can stop sharing with one tap while an always-visible banner shows the current status. Beyond live sharing, the app records trails offline and syncs them later, finds nearby devices over Bluetooth Low Energy, and has a Lost Mode that sends a lost phone\'s position only to its owner. A landing page with a one-time GCash payment handles distribution of the Android APK.',
+        stack: ['Flutter', 'Dart', 'Firebase Auth', 'Firebase Realtime Database', 'SQLite', 'Vercel'],
+        backend: {
+            name: 'Firebase Auth + Realtime Database',
+            description: 'Firebase Authentication handles sign-in, and Realtime Database security rules keep every record private to its owner. Invites, sharing sessions and live positions are stored per user, while serverless functions on Vercel create the GCash checkout, verify payment and release the APK download.',
+            points: [
+                'Email and password sign-in with owner-only data rules',
+                'Invite, accept and stop flow for consent-based sharing',
+                'Offline trail recording in SQLite with automatic sync',
+                'Encrypted reports for Lost Mode and community finding',
+                'Vercel functions for GCash checkout and payment verification',
+            ],
+        },
+        meta: [
+            { label: 'Type', value: 'Mobile App' },
+            { label: 'Role', value: 'Design & Development' },
+            { label: 'Focus', value: 'Consent-based location sharing' },
+            { label: 'Platform', value: 'Android' },
+        ],
+        features: [
+            'Live location on a map with battery level and online status',
+            'Invite by email with accept, decline and one-tap stop',
+            'Always-visible banner showing the sharing status',
+            'Offline trail recording with automatic sync and history',
+            'Bluetooth Low Energy nearby finding',
+            'Lost Mode with an optional message and contact for the finder',
+            'Community reports from helpers, off by default',
+            'In-app update banner for new versions',
+            'Landing page with one-time GCash payment',
+        ],
+        demo: 'https://trackmate.vercel.app',
+        source: null,
+    },
 ]
 
 export function getProject(id: string): Project | null {

@@ -488,6 +488,26 @@ function App() {
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
                     </a>
                 </article>
+
+                <article className="work-card" data-category="web" data-reveal>
+                    <div className="work-card__thumb">
+                        <img src="assets/trackmate.png" alt="Trackmate" loading="lazy" className="is-contain" />
+                        <div className="work-card__placeholder" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" strokeWidth="1.5"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                            <span>Trackmate</span>
+                        </div>
+                    </div>
+                    <span className="work-card__tag">Mobile App</span>
+                    <h3>Trackmate</h3>
+                    <p>Consent-based live location sharing for Android. See the people you approve on a map with battery level, online status and a history trail.</p>
+                    <a className="work-about-link" href="#/project/trackmate">
+                        <span>About this project</span>
+                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
+                    </a>
+                    <div className="work-card__links">
+                        <a href="https://trackmate.vercel.app" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
+                    </div>
+                </article>
             </div>
         </section>
 
