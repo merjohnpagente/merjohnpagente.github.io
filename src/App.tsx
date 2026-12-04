@@ -142,7 +142,6 @@ function App() {
                     </button>
                     <ul className="nav-dropdown__menu" id="workMenu" role="menu" aria-labelledby="workMenuBtn">
                         <li role="none"><a role="menuitem" href="#work">Projects</a></li>
-                        <li role="none"><a role="menuitem" href="#skills">Skills</a></li>
                         <li role="none"><a role="menuitem" href="#stats">By the Numbers</a></li>
                         <li role="none"><a role="menuitem" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
                     </ul>
@@ -177,7 +176,6 @@ function App() {
                 </button>
                 <ul className="nav-dropdown__menu" id="workMenuMobile" role="menu" aria-labelledby="workMenuBtnMobile">
                     <li role="none"><a role="menuitem" href="#work">Projects</a></li>
-                    <li role="none"><a role="menuitem" href="#skills">Skills</a></li>
                     <li role="none"><a role="menuitem" href="#stats">By the Numbers</a></li>
                     <li role="none"><a role="menuitem" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
                 </ul>
@@ -293,119 +291,6 @@ function App() {
                     <span className="stat-number">21</span>
                     <span className="stat-label">Years Old, Hungry to Learn More</span>
                 </div>
-            </div>
-        </section>
-
-        {/* SKILLS */}
-        <section className="skills-section" id="skills">
-            <span className="section-num" aria-hidden="true">03</span>
-            <span className="eyebrow" data-reveal>What I Work With</span>
-            <h2 data-reveal>Technologies under my belt.</h2>
-            <div className="skills-grid">
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="#E34F26" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg></span>
-                    <span className="skill-num">01</span>
-                    <h3>HTML5</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="40"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="40"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">90%</text>
-                        </svg>
-                    </div>
-                    <p>Semantic markup, accessibility, clean structure.</p>
-                </article>
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="#1572B6" d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg></span>
-                    <span className="skill-num">02</span>
-                    <h3>CSS3</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="52"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="52"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">85%</text>
-                        </svg>
-                    </div>
-                    <p>Animations, layouts, modern responsive design.</p>
-                </article>
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="#F7DF1E" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg></span>
-                    <span className="skill-num">03</span>
-                    <h3>JavaScript</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="52"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="52"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">75%</text>
-                        </svg>
-                    </div>
-                    <p>Dynamic functionality and DOM scripting.</p>
-                </article>
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="13" height="9" rx="1.5"/><path d="M2 13h13"/><rect x="16" y="8" width="6" height="12" rx="1.5"/><line x1="19" y1="17.5" x2="19" y2="17.5"/></svg></span>
-                    <span className="skill-num">04</span>
-                    <h3>Responsive</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="52"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="52"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">88%</text>
-                        </svg>
-                    </div>
-                    <p>Mobile-first, adaptive layouts that scale.</p>
-                </article>
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="#F05032" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></svg></span>
-                    <span className="skill-num">05</span>
-                    <h3>Git & GitHub</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="52"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="52"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">70%</text>
-                        </svg>
-                    </div>
-                    <p>Version control, branching, and deployment.</p>
-                </article>
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg></span>
-                    <span className="skill-num">06</span>
-                    <h3>Web APIs</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="52"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="52"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">72%</text>
-                        </svg>
-                    </div>
-                    <p>REST integration, fetch, async workflows.</p>
-                </article>
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="#68217A" d="M1.194 7.543v8.913c0 1.103.588 2.122 1.544 2.674l7.718 4.456a3.086 3.086 0 0 0 3.088 0l7.718-4.456a3.087 3.087 0 0 0 1.544-2.674V7.543a3.084 3.084 0 0 0-1.544-2.673L13.544.414a3.086 3.086 0 0 0-3.088 0L2.738 4.87a3.085 3.085 0 0 0-1.544 2.673Zm5.403 2.914v3.087a.77.77 0 0 0 .772.772.773.773 0 0 0 .772-.772.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546 2.314 2.314 0 1 1-4.631 0v-3.087c0-.615.244-1.203.679-1.637a2.312 2.312 0 0 1 3.274 0c.434.434.678 1.023.678 1.637a.769.769 0 0 1-.226.545.767.767 0 0 1-1.091 0 .77.77 0 0 1-.226-.545.77.77 0 0 0-.772-.772.771.771 0 0 0-.772.772Zm12.35 3.087a.77.77 0 0 1-.772.772h-.772v.772a.773.773 0 0 1-1.544 0v-.772h-1.544v.772a.773.773 0 0 1-1.317.546.775.775 0 0 1-.226-.546v-.772H12a.771.771 0 1 1 0-1.544h.772v-1.543H12a.77.77 0 1 1 0-1.544h.772v-.772a.773.773 0 0 1 1.317-.546.775.775 0 0 1 .226.546v.772h1.544v-.772a.773.773 0 0 1 1.544 0v.772h.772a.772.772 0 0 1 0 1.544h-.772v1.543h.772a.776.776 0 0 1 .772.772Zm-3.088-2.315h-1.544v1.543h1.544v-1.543Z"/></svg></span>
-                    <span className="skill-num">07</span>
-                    <h3>C#</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="52"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="52"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">70%</text>
-                        </svg>
-                    </div>
-                    <p>Object-oriented programming, .NET framework.</p>
-                </article>
-                <article className="skill-card" data-reveal>
-                    <span className="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="40" height="40"><path fill="#3776AB" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></svg></span>
-                    <span className="skill-num">08</span>
-                    <h3>Python</h3>
-                    <div className="skill-ring-small">
-                        <svg viewBox="0 0 120 120" width="90" height="90">
-                            <circle className="ring-bg" cx="60" cy="60" r="52"/>
-                            <circle className="ring-fill" cx="60" cy="60" r="52"/>
-                            <text className="ring-center" x="60" y="60" text-anchor="middle" dominant-baseline="central">75%</text>
-                        </svg>
-                    </div>
-                    <p>Scripting, automation, backend development.</p>
-                </article>
             </div>
         </section>
 

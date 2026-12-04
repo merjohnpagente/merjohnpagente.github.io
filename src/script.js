@@ -291,9 +291,9 @@
     }
 
     // --- 3. Scroll-spy: highlight the nav link of the section in view ----
-    var SECTION_IDS = ['top', 'about', 'stats', 'skills', 'work', 'connect'];
-    // "stats" and "skills" both live under the My Work dropdown
-    var WORK_GROUP = { stats: true, skills: true, work: true };
+    var SECTION_IDS = ['top', 'about', 'stats', 'work', 'connect'];
+    // "stats" and "work" both live under the My Work dropdown
+    var WORK_GROUP = { stats: true, work: true };
     var ticking = false;
 
     function getCurrentSection() {
