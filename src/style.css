@@ -986,3 +986,17 @@ p { margin: 0; }
     .work-about-link__icon,
     .project-back__arrow { transition: none; }
 }
+
+
+/* ========== JS ADDITIONS (script.js part 2) ========== */
+.work-card[hidden] { display: none; }
+.filter-empty { padding: 2rem 0; color: var(--cream-dim); font-size: .95rem; text-align: center; }
+
+.site-nav > a.is-active,
+.mobile-nav > a.is-active,
+.nav-dropdown__toggle.is-active { color: var(--gold-bright); }
+.site-nav > a.is-active::after { width: 100%; }
+.nav-dropdown__toggle.is-active::after { width: 100%; }
+
+.btn-work.is-disabled,
+.btn-work-outline.is-disabled { opacity: .4; cursor: not-allowed; }
