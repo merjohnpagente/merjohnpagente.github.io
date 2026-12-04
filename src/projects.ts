@@ -21,11 +21,45 @@ export type Project = {
     backend: ProjectBackend
     meta: ProjectMeta[]
     features: string[]
-    demo: string
+    demo: string | null
     source: string | null
 }
 
 export const PROJECTS: Project[] = [
+    {
+        id: 'synctimer',
+        title: 'SyncTimer',
+        tag: 'Web App',
+        image: 'assets/synctimer.png',
+        summary: 'One shared countdown for every screen — a host runs the clock and everyone in the room sees the same time, synced live.',
+        about: "SyncTimer keeps one countdown identical across phones, laptops and tablets. The host creates a room, sets the clock and shares a room code, an invite link or a QR code; viewers join read-only and see large, easy-to-read digits from across the room. Only the host can control the timer, and that is enforced by database security rules rather than just hidden buttons. The same codebase ships as a website and as an Android app, so it works for workouts, classes, meetings and workshops alike.",
+        stack: ['React', 'Vite', 'Firebase Realtime Database', 'Capacitor', 'CSS'],
+        backend: {
+            name: 'Firebase Realtime Database + Anonymous Auth',
+            description: 'The host writes a shared end timestamp and status once per action, and every client renders the remaining time from that live subscription. Anonymous sign-in keeps joining friction-free, while security rules make sure only the host can write to a room.',
+            points: [
+                'Host-only writes enforced by database security rules',
+                'Live presence tracking of connected participants',
+                'Reconnecting devices converge on the same time',
+            ],
+        },
+        meta: [
+            { label: 'Type', value: 'Web App' },
+            { label: 'Role', value: 'Design & Development' },
+            { label: 'Focus', value: 'Real-time synced countdown' },
+            { label: 'Platform', value: 'Web and Android' },
+        ],
+        features: [
+            'Host dashboard to start, pause, resume, reset and end a session',
+            'Room code, copyable invite link and QR join',
+            'Read-only viewer screen with fullscreen support',
+            'Live connection status and participant count',
+            'Finish alarm when the countdown ends',
+            'Android app built from the same codebase',
+        ],
+        demo: null,
+        source: null,
+    },
     {
         id: 'fitcore',
         title: 'FitCore Gym Management',

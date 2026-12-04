@@ -19,10 +19,12 @@ export default function ProjectPage({ project }: ProjectPageProps) {
                     <h1 className="project-hero__title">{project.title}</h1>
                     <p className="project-hero__summary">{project.summary}</p>
                     <div className="project-hero__actions">
-                        <a className="btn-resume btn-resume--solid" href={project.demo} target="_blank" rel="noopener">
-                            <span className="btn-resume__label">Live Demo</span>
-                            <span className="btn-resume__arrow" aria-hidden="true"><ArrowUpRightIcon /></span>
-                        </a>
+                        {project.demo && (
+                            <a className="btn-resume btn-resume--solid" href={project.demo} target="_blank" rel="noopener">
+                                <span className="btn-resume__label">Live Demo</span>
+                                <span className="btn-resume__arrow" aria-hidden="true"><ArrowUpRightIcon /></span>
+                            </a>
+                        )}
                         {project.source && (
                             <a className="project-source" href={project.source} target="_blank" rel="noopener">
                                 View source <ArrowUpRightIcon width="12" height="12" />

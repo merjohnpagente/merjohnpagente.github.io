@@ -317,6 +317,23 @@ function App() {
             <div className="work-grid">
                 <article className="work-card" data-category="web" data-reveal>
                     <div className="work-card__thumb">
+                        <img src="assets/synctimer.png" alt="SyncTimer" loading="lazy" />
+                        <div className="work-card__placeholder" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f4f4f4" strokeWidth="1.5"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2.5h5"/></svg>
+                            <span>SyncTimer</span>
+                        </div>
+                    </div>
+                    <span className="work-card__tag">Web App</span>
+                    <h3>SyncTimer</h3>
+                    <p>One shared countdown for every screen. The host runs the clock and everyone in the room sees the same time, synced live over Firebase — on the web or the Android app.</p>
+                    <a className="work-about-link" href="#/project/synctimer">
+                        <span>About this project</span>
+                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
+                    </a>
+                </article>
+
+                <article className="work-card" data-category="web" data-reveal>
+                    <div className="work-card__thumb">
                         <img src="assets/fitcore.png" alt="FitCore Gym Management" loading="lazy" className="is-contain" />
                         <div className="work-card__placeholder" aria-hidden="true">
                             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#f4913f" strokeWidth="1.5"><rect x="6" y="4" width="12" height="14" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
