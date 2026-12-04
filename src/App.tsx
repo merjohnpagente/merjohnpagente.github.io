@@ -349,7 +349,6 @@ function App() {
                     </a>
 <div className="work-card__links">
                         <a href="https://fitcoregyms.vercel.app" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="https://github.com/MerjohnPagente/FITCORE-GYM-MANAGEMENT-SYSTEM" target="_blank" rel="noopener" className="btn-work-outline">Source</a>
                     </div>
                 </article>
 
@@ -370,7 +369,6 @@ function App() {
                     </a>
 <div className="work-card__links">
                         <a href="https://classcastmjdev.vercel.app" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="#" className="btn-work-outline">Source</a>
                     </div>
                 </article>
 
@@ -391,7 +389,6 @@ function App() {
                     </a>
 <div className="work-card__links">
                         <a href="https://johnfoodland.vercel.app" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="#" className="btn-work-outline">Source</a>
                     </div>
                 </article>
 
@@ -412,7 +409,6 @@ function App() {
                     </a>
 <div className="work-card__links">
                         <a href="https://merjohnpagente.github.io/MOMENTUM/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="#" className="btn-work-outline">Source</a>
                     </div>
                 </article>
 
@@ -433,7 +429,6 @@ function App() {
                     </a>
 <div className="work-card__links">
                         <a href="https://merjohnpagente.github.io/gorillagymapp/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="https://github.com/MerjohnPagente/gorillagymapp" target="_blank" rel="noopener" className="btn-work-outline">Source</a>
                     </div>
                 </article>
 
@@ -454,7 +449,26 @@ function App() {
                     </a>
 <div className="work-card__links">
                         <a href="https://merjohnpagente.github.io/spotify/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="https://github.com/MerjohnPagente/spotify" target="_blank" rel="noopener" className="btn-work-outline">Source</a>
+                    </div>
+                </article>
+
+                <article className="work-card" data-category="web" data-reveal>
+                    <div className="work-card__thumb">
+                        <img src="assets/saristore.png" alt="SariStore" loading="lazy" />
+                        <div className="work-card__placeholder" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="1.5"><path d="M4 9l1-5h14l1 5"/><path d="M5 9v11h14V9"/><path d="M10 20v-5h4v5"/></svg>
+                            <span>SariStore</span>
+                        </div>
+                    </div>
+                    <span className="work-card__tag">Web App</span>
+                    <h3>SariStore</h3>
+                    <p>Full-stack inventory, selling and utang tracking for sari-sari stores. React dashboard with a Laravel and MySQL API.</p>
+                    <a className="work-about-link" href="#/project/saristore">
+                        <span>About this project</span>
+                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
+                    </a>
+<div className="work-card__links">
+                        <a href="https://saristoreinventory.gt.tc/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
                     </div>
                 </article>
             </div>

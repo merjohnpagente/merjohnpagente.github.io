@@ -94,7 +94,7 @@ export const PROJECTS: Project[] = [
             'Searchable tables so staff can find any record in seconds',
         ],
         demo: 'https://fitcoregyms.vercel.app',
-        source: 'https://github.com/MerjohnPagente/FITCORE-GYM-MANAGEMENT-SYSTEM',
+        source: null,
     },
     {
         id: 'classcast',
@@ -128,7 +128,7 @@ export const PROJECTS: Project[] = [
             'Runs on web, Android, Windows and iOS',
         ],
         demo: 'https://classcastmjdev.vercel.app',
-        source: 'https://github.com/MerjohnPagente/ClassCast',
+        source: null,
     },
     {
         id: 'johnfood',
@@ -162,7 +162,7 @@ export const PROJECTS: Project[] = [
             'Short, low-friction checkout flow',
         ],
         demo: 'https://johnfoodland.vercel.app',
-        source: 'https://github.com/MerjohnPagente/JohnFood',
+        source: null,
     },
     {
         id: 'momentum',
@@ -196,7 +196,7 @@ export const PROJECTS: Project[] = [
             'Single-file app with localStorage',
         ],
         demo: 'https://merjohnpagente.github.io/MOMENTUM/',
-        source: 'https://github.com/MerjohnPagente/MOMENTUM',
+        source: null,
     },
     {
         id: 'gorilla-gym',
@@ -230,7 +230,7 @@ export const PROJECTS: Project[] = [
             'Single interface for daily front-desk work',
         ],
         demo: 'https://merjohnpagente.github.io/gorillagymapp/',
-        source: 'https://github.com/MerjohnPagente/gorillagymapp',
+        source: null,
     },
     {
         id: 'spotify',
@@ -265,7 +265,45 @@ export const PROJECTS: Project[] = [
             'Responsive layout for phone and desktop',
         ],
         demo: 'https://merjohnpagente.github.io/spotify/',
-        source: 'https://github.com/MerjohnPagente/spotify',
+        source: null,
+    },
+    {
+        id: 'saristore',
+        title: 'SariStore',
+        tag: 'Web App',
+        image: 'assets/saristore.png',
+        summary: 'Inventory, selling and utang (credit) tracking for sari-sari stores, with a React dashboard on top of a Laravel and MySQL API.',
+        about: 'SariStore is a full-stack inventory and selling system built for small neighborhood stores. The dashboard opens with a daily snapshot of sales, profit and the utang (credit) customers still owe, followed by catalog totals, low-stock and expiring-soon alerts, and a stock overview chart. From the sidebar the owner can record sales, manage products and categories, adjust stock, track cash, work with suppliers and read reports. The React frontend talks to a Laravel API backed by MySQL, with role-based access and a forced password change on first login, so the store data stays protected.',
+        stack: ['React', 'Vite', 'Tailwind CSS', 'Laravel', 'PHP', 'MySQL'],
+        backend: {
+            name: 'Laravel API + MySQL',
+            description: 'The Laravel backend exposes the REST API behind the dashboard and stores products, categories, stock, sales, utang records and suppliers in MySQL. Migrations and seeders create the schema and starter data, and setup scripts for Windows and Linux/macOS build the full Laravel app from the repository files.',
+            points: [
+                'REST API for products, sales, utang, stock and reports',
+                'MySQL database with migrations and seed data',
+                'Role-based access with a password change required on first login',
+                'Production checklist and backup guidance',
+            ],
+        },
+        meta: [
+            { label: 'Type', value: 'Web App' },
+            { label: 'Role', value: 'Design & Development' },
+            { label: 'Focus', value: 'Store inventory, selling and utang' },
+            { label: 'Backend', value: 'Laravel + MySQL' },
+        ],
+        features: [
+            'Daily dashboard with sales, profit and utang owed',
+            'Low-stock and expiring-soon alerts',
+            'Stock overview chart by product',
+            'Sell screen for recording sales',
+            'Utang (credit) tracking per customer',
+            'Products, categories, suppliers and stock management',
+            'Cash and reports sections',
+            'Role-based login with admin password set up through environment config',
+            'One-command backend setup scripts for Windows and Linux/macOS',
+        ],
+        demo: 'https://saristoreinventory.gt.tc/',
+        source: null,
     },
 ]
 
