@@ -495,27 +495,6 @@ function App() {
 
                 <article className="work-card" data-category="web" data-reveal>
                     <div className="work-card__thumb">
-                        <img src="assets/regex.png" alt="Regex Challenge Game" loading="lazy" />
-                        <div className="work-card__placeholder" aria-hidden="true">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e4913f" strokeWidth="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h12"/><path d="M6 12h8"/><path d="M6 16h4"/></svg>
-                            <span>Regex Challenge Game</span>
-                        </div>
-                    </div>
-                    <span className="work-card__tag">Web App</span>
-                    <h3>Regex Challenge Game</h3>
-                    <p>An interactive regex learning game with progressive levels, real-time pattern testing, and explanations.</p>
-                    <a className="work-about-link" href="#/project/regex">
-                        <span>About this project</span>
-                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
-                    </a>
-<div className="work-card__links">
-                        <a href="https://merjohnpagente.github.io/-regex-challenge-game/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="https://github.com/MerjohnPagente/regex-challenge-game" target="_blank" rel="noopener" className="btn-work-outline">Source</a>
-                    </div>
-                </article>
-
-                <article className="work-card" data-category="web" data-reveal>
-                    <div className="work-card__thumb">
                         <img src="assets/momentum.png" alt="Momentum" loading="lazy" />
                         <div className="work-card__placeholder" aria-hidden="true">
                             <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e4913f" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/><line x1="8" y1="2" x2="16" y2="2"/></svg>
@@ -531,27 +510,6 @@ function App() {
                     </a>
 <div className="work-card__links">
                         <a href="https://merjohnpagente.github.io/MOMENTUM/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
-                        <a href="#" className="btn-work-outline">Source</a>
-                    </div>
-                </article>
-
-                <article className="work-card" data-category="web" data-reveal>
-                    <div className="work-card__thumb">
-                        <img src="assets/multipleai.png" alt="Multiple AI" loading="lazy" />
-                        <div className="work-card__placeholder" aria-hidden="true">
-                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#e4913f" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/><line x1="8" y1="2" x2="16" y2="2"/></svg>
-                            <span>Multiple AI</span>
-                        </div>
-                    </div>
-                    <span className="work-card__tag">Web App</span>
-                    <h3>Multiple AI</h3>
-                    <p>Multi-AI chat interface</p>
-                    <a className="work-about-link" href="#/project/multiple-ai">
-                        <span>About this project</span>
-                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
-                    </a>
-<div className="work-card__links">
-                        <a href="https://merjohns-ai-console-node.onrender.com/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
                         <a href="#" className="btn-work-outline">Source</a>
                     </div>
                 </article>
