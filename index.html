@@ -17,27 +17,42 @@
       /* Splash: inline so it paints before the app bundle. It exits by CSS alone,
          so a failed script can never leave the page covered. */
       .splash { display: none; }
-      html.splashing { overflow: hidden; background: #0a0a0a; }
+      html.splashing { overflow: hidden; }
       html.splashing .splash {
-        position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 1.5rem;
-        background: #0a0a0a; color: #f3ede1; font: 100 clamp(2rem, 8vw, 5rem)/1.1 Roboto, system-ui, sans-serif;
-        letter-spacing: .06em; cursor: pointer; clip-path: inset(0 0 0 0);
-        animation: splashLift .8s cubic-bezier(.76, 0, .24, 1) 1.7s forwards;
+        display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; cursor: pointer;
+        color: #f3ede1; font-family: Roboto, system-ui, sans-serif; text-transform: uppercase;
+        animation: splashGone 0s linear 3.3s forwards;
       }
-      .splash__name { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .3em; padding: 0 1rem; }
-      .splash__word { display: flex; overflow: hidden; }
-      .splash__word + .splash__word { color: #f4913f; }
-      .splash__word i { font-style: normal; animation: splashLetter .8s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 40ms) both; }
-      .splash__line { width: min(260px, 60vw); height: 1px; background: #f4913f; transform-origin: left; animation: splashLine 1.5s cubic-bezier(.65, 0, .35, 1) .15s both; }
-      .splash__name, .splash__line { translate: 0 0; }
-      html.splashing .splash__inner { display: grid; justify-items: center; gap: 1.5rem; animation: splashOut .5s cubic-bezier(.7, 0, .84, 0) 1.6s forwards; }
-      @keyframes splashLetter { from { transform: translateY(110%); } }
+      /* Five shutters, each with an orange trailing edge. */
+      .splash__cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
+      .splash__cols b { position: relative; background: #0a0a0a; box-shadow: 0 0 0 1px #0a0a0a; animation: splashShutter .75s cubic-bezier(.76, 0, .24, 1) calc(2.2s + var(--i) * 70ms) forwards; }
+      .splash__cols b::after { content: ''; position: absolute; top: 100%; left: -1px; right: -1px; height: 14vh; background: linear-gradient(#f4913f, #d1621f); }
+      .splash__inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; animation: splashOut .4s cubic-bezier(.7, 0, .84, 0) 2.05s forwards; }
+      .splash__name { display: flex; flex-direction: column; align-items: center; font-size: clamp(3.2rem, 15vw, 11rem); font-weight: 700; line-height: .95; letter-spacing: -.02em; perspective: 800px; }
+      .splash__word { display: flex; }
+      .splash__word i { position: relative; font-style: normal; color: transparent; -webkit-text-stroke: 1px #f3ede1; transform-origin: 50% 100%; animation: splashLetter .9s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 45ms) both; }
+      /* Solid fill wipes up through each outlined letter. */
+      .splash__word i::after { content: attr(data-c); position: absolute; inset: 0; color: #f3ede1; -webkit-text-stroke: 0; clip-path: inset(100% 0 0 0); animation: splashFill .55s cubic-bezier(.65, 0, .35, 1) calc(.75s + var(--i) * 45ms) forwards; }
+      .splash__word + .splash__word i { -webkit-text-stroke-color: #f4913f; }
+      .splash__word + .splash__word i::after { color: #f4913f; }
+      .splash__tag { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; padding: 0 1rem; font-size: clamp(.75rem, 2vw, 1rem); font-weight: 400; letter-spacing: .3em; }
+      .splash__tag span { animation: splashTag .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.8s + var(--i) * .25s); }
+      .splash__count { position: absolute; right: 4vw; bottom: 3vh; font-size: clamp(2.5rem, 8vw, 6rem); font-weight: 100; font-variant-numeric: tabular-nums; counter-reset: pct var(--pct); animation: splashCount 1.9s cubic-bezier(.65, 0, .35, 1) both; }
+      .splash__count::after { content: counter(pct) '%'; }
+      .splash__line { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: #f4913f; transform-origin: left; animation: splashLine 1.9s cubic-bezier(.65, 0, .35, 1) both; }
+      @property --pct { syntax: '<integer>'; initial-value: 100; inherits: false; }
+      @keyframes splashLetter { from { opacity: 0; transform: translateY(60%) rotateX(-90deg); } }
+      @keyframes splashFill { to { clip-path: inset(0 0 0 0); } }
+      @keyframes splashTag { from { opacity: 0; transform: translateY(14px); filter: blur(8px); } }
+      @keyframes splashCount { from { --pct: 0; } }
       @keyframes splashLine { from { transform: scaleX(0); } }
-      @keyframes splashOut { to { opacity: 0; transform: translateY(-40px); } }
-      @keyframes splashLift { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+      @keyframes splashOut { to { opacity: 0; transform: translateY(-60px) scale(1.06); filter: blur(10px); } }
+      @keyframes splashShutter { to { transform: translateY(calc(-100% - 15vh)); } }
+      @keyframes splashGone { to { visibility: hidden; } }
       @media (prefers-reduced-motion: reduce) {
-        .splash__word i, .splash__line, html.splashing .splash__inner { animation: none; }
-        html.splashing .splash { animation: splashFade .3s ease .6s forwards; }
+        .splash__word i, .splash__word i::after, .splash__tag span, .splash__count, .splash__line, .splash__inner, .splash__cols b { animation: none !important; }
+        .splash__word i::after { clip-path: none; }
+        html.splashing .splash { animation: splashFade .3s ease .8s forwards; }
         @keyframes splashFade { to { opacity: 0; visibility: hidden; } }
       }
     </style>
@@ -55,8 +70,11 @@
   </head>
   <body>
     <div class="splash" id="splash" aria-hidden="true">
+      <div class="splash__cols"><b style="--i:0"></b><b style="--i:1"></b><b style="--i:2"></b><b style="--i:3"></b><b style="--i:4"></b></div>
       <div class="splash__inner">
-        <div class="splash__name"><span class="splash__word"><i style="--i:0">M</i><i style="--i:1">E</i><i style="--i:2">R</i><i style="--i:3">J</i><i style="--i:4">O</i><i style="--i:5">H</i><i style="--i:6">N</i></span><span class="splash__word"><i style="--i:7">P</i><i style="--i:8">A</i><i style="--i:9">G</i><i style="--i:10">E</i><i style="--i:11">N</i><i style="--i:12">T</i><i style="--i:13">E</i></span></div>
+        <div class="splash__name"><span class="splash__word"><i style="--i:0" data-c="M">M</i><i style="--i:1" data-c="E">E</i><i style="--i:2" data-c="R">R</i><i style="--i:3" data-c="J">J</i><i style="--i:4" data-c="O">O</i><i style="--i:5" data-c="H">H</i><i style="--i:6" data-c="N">N</i></span><span class="splash__word"><i style="--i:7" data-c="P">P</i><i style="--i:8" data-c="A">A</i><i style="--i:9" data-c="G">G</i><i style="--i:10" data-c="E">E</i><i style="--i:11" data-c="N">N</i><i style="--i:12" data-c="T">T</i><i style="--i:13" data-c="E">E</i></span></div>
+        <div class="splash__tag"><span style="--i:0">I Build.</span><span style="--i:1">I Design.</span><span style="--i:2">I Deliver.</span></div>
+        <div class="splash__count"></div>
         <div class="splash__line"></div>
       </div>
     </div>
@@ -68,11 +86,11 @@
         function done() { root.classList.remove('splashing'); splash.remove(); removeEventListener('keydown', done); }
         if (!root.classList.contains('splashing')) { splash.remove(); return; }
         // Release the hero entrance as the curtain starts to lift.
-        var reveal = setTimeout(function () { root.classList.add('splash-lifting'); }, 1750);
+        var reveal = setTimeout(function () { root.classList.add('splash-lifting'); }, 2300);
         splash.addEventListener('animationend', function (e) { if (e.target === splash) done(); });
         splash.addEventListener('click', function () { clearTimeout(reveal); done(); });
         addEventListener('keydown', done);
-        setTimeout(done, 3200);
+        setTimeout(done, 4200);
       })();
     </script>
   </body>
