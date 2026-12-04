@@ -114,7 +114,7 @@ export const PROJECTS: Project[] = [
             ],
         },
         meta: [
-            { label: 'Type', value: 'Offline App' },
+            { label: 'Type', value: 'Website' },
             { label: 'Role', value: 'Design & Development' },
             { label: 'Focus', value: 'Offline classroom casting' },
             { label: 'Platform', value: 'Flutter (web, Android, Windows, iOS)' },

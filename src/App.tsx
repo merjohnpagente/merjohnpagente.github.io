@@ -360,7 +360,7 @@ function App() {
                             <span>ClassCast</span>
                         </div>
                     </div>
-                    <span className="work-card__tag">Offline App</span>
+                    <span className="work-card__tag">Website</span>
                     <h3>ClassCast</h3>
                     <p>ClassCast is an offline classroom casting app. The teacher's phone or laptop becomes the local server; students join over the same Wi-Fi or hotspot and follow the lesson live with no internet, accounts or cloud required.</p>
                     <a className="work-about-link" href="#/project/classcast">
