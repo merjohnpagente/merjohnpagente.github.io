@@ -1054,3 +1054,9 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
     .case dl { grid-template-columns: 1fr; gap: 1.25rem; }
     .stat-grid--3 { grid-template-columns: 1fr; }
 }
+
+/* No white line, flash or tap box when filtering. */
+:root { color-scheme: dark; }
+.work-grid:not(:has(.work-card:not([hidden]))) { display: none; }
+.filter-btn, .filter-bar input { -webkit-tap-highlight-color: transparent; user-select: none; }
+::view-transition { background: var(--bg); }
