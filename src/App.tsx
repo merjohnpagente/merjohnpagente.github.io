@@ -217,9 +217,8 @@ function App() {
         <section className="hero" id="top">
             <div className="hero-grid" aria-hidden="true"></div>
             <div className="hero-type" aria-hidden="true">
-                <div className="hero-line">WELCOME</div>
-                <div className="hero-line">TO MY</div>
-                <div className="hero-line hero-line--accent hero-line--long">PORTFOLIO</div>
+                <div className="hero-line">WEB</div>
+                <div className="hero-line hero-line--accent hero-line--long">DEVELOPER</div>
             </div>
             <h1 className="sr-only">Merjohn Pagente, Web Developer & Designer</h1>
 

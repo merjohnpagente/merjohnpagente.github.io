@@ -1062,3 +1062,6 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 ::view-transition { background: var(--bg); }
 
 .hero-resume { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(10,10,10,.8); }
+
+/* Keep "DEVELOPER" inside narrow screens. */
+@media (max-width: 600px) { .hero-line.hero-line--long { font-size: 15.5vw; } }
