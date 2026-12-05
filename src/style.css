@@ -1060,3 +1060,5 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .work-grid:not(:has(.work-card:not([hidden]))) { display: none; }
 .filter-btn, .filter-bar input { -webkit-tap-highlight-color: transparent; user-select: none; }
 ::view-transition { background: var(--bg); }
+
+.hero-resume { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(10,10,10,.8); }

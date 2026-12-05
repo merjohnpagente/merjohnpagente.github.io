@@ -238,6 +238,9 @@ function App() {
                         <span className="btn-resume__label">Hire Me</span>
                         <svg className="btn-resume__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
                     </a>
+                    <a href="assets/resume.pdf" download="Merjohn-Pagente-Resume.pdf" className="btn2 hero-resume">
+                        Download resume ↓
+                    </a>
                 </div>
             </div>
             {/* hero spark removed */}
@@ -280,9 +283,6 @@ function App() {
                     into competitive matches or exploring vast open worlds, gaming fuels my creativity and
                     problem-solving skills.
                 </p>
-                <a href="assets/resume.pdf" download="Merjohn-Pagente-Resume.pdf" className="btn2" data-reveal>
-                    Download resume ↓
-                </a>
             </div>
         </section>
 
