@@ -1063,5 +1063,9 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 
 .hero-resume { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; background: rgba(10,10,10,.8); }
 
-/* Keep "DEVELOPER" inside narrow screens. */
-@media (max-width: 600px) { .hero-line.hero-line--long { font-size: 15.5vw; } }
+/* Phones: each headline line fills the screen width, behind the portrait. */
+@media (max-width: 600px) {
+    .hero-line:nth-child(1) { font-size: 33vw; }
+    .hero-line:nth-child(2) { font-size: 45vw; }
+    .hero-line.hero-line--long { font-size: 17.6vw; }
+}
