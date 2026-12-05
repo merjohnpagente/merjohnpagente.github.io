@@ -271,7 +271,7 @@ function App() {
                 <span className="eyebrow" data-reveal>My Quest Log</span>
                 <h2 data-reveal>Crafting digital worlds, one project at a time.</h2>
                 <p data-reveal>
-                    I'm <strong>Merjohn Pagente</strong>, a {getAge()}-year-old web developer and
+                    I'm <strong>Merjohn Pagente</strong>, a {getAge()}-year-old web developer and{' '}
                     <strong>BSCS student at Tangub City Global College</strong>, with a passion for
                     creating clean, modern, and functional websites and web applications. I specialize in
                     front-end development, crafting responsive and interactive user interfaces using HTML,
