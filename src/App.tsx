@@ -280,6 +280,9 @@ function App() {
                     into competitive matches or exploring vast open worlds, gaming fuels my creativity and
                     problem-solving skills.
                 </p>
+                <a href="assets/resume.pdf" download="Merjohn-Pagente-Resume.pdf" className="btn2" data-reveal>
+                    Download resume ↓
+                </a>
             </div>
         </section>
 
