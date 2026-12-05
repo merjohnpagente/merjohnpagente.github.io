@@ -1025,7 +1025,7 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
     }
 }
 @keyframes heroTypeDrift { to { translate: 0 18vh; opacity: .25; } }
-@keyframes heroFigureDrift { to { translate: 0 6vh; } }
+@keyframes heroFigureDrift { to { translate: 0 -12vh; } }
 
 /* ========== INFO SECTIONS ========== */
 .btn2 { display: inline-flex; align-items: center; min-height: 3rem; padding: .6rem 1.4rem; border: 1px solid var(--gold); color: inherit; background: transparent; font: inherit; font-weight: 500; cursor: pointer; text-decoration: none; transition: background-color .25s, color .25s, box-shadow .35s; }
