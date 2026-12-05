@@ -1066,8 +1066,8 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 /* Phones: each headline line fills the screen width, behind the portrait. */
 @media (max-width: 600px) {
     .hero-line:nth-child(1) { font-size: 24vw; }
-    .hero-line:nth-child(2) { font-size: 27vw; }
-    .hero-line.hero-line--long { font-size: 16.5vw; }
+    .hero-line:nth-child(2) { font-size: 24vw; }
+    .hero-line.hero-line--long { font-size: 24vw; scale: .69 1; }
 }
 
 /* Phones: large portrait like desktop, with the role line and buttons below it. */
