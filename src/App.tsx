@@ -5,6 +5,7 @@ import scriptRaw from './script.js?raw'
 import ProjectPage, { MissingProject } from './ProjectPage'
 import { ArrowRightIcon } from './icons'
 import { getProject } from './projects'
+import { getAge } from './age'
 
 function getProjectId(hash: string) {
   const match = hash.match(/^#\/project\/([^/?#]+)/)
@@ -270,7 +271,7 @@ function App() {
                 <span className="eyebrow" data-reveal>My Quest Log</span>
                 <h2 data-reveal>Crafting digital worlds, one project at a time.</h2>
                 <p data-reveal>
-                    I'm <strong>Merjohn Pagente</strong>, a 21-year-old web developer and
+                    I'm <strong>Merjohn Pagente</strong>, a {getAge()}-year-old web developer and
                     <strong>BSCS student at Tangub City Global College</strong>, with a passion for
                     creating clean, modern, and functional websites and web applications. I specialize in
                     front-end development, crafting responsive and interactive user interfaces using HTML,
@@ -308,7 +309,7 @@ function App() {
                 </div>
                 <div className="stat-card" data-reveal>
                     <span className="stat-platform">Age</span>
-                    <span className="stat-number">21</span>
+                    <span className="stat-number">{getAge()}</span>
                     <span className="stat-label">Years Old, Hungry to Learn More</span>
                 </div>
             </div>
