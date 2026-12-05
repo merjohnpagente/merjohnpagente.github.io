@@ -1069,3 +1069,14 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
     .hero-line:nth-child(2) { font-size: 27vw; }
     .hero-line.hero-line--long { font-size: 16.5vw; }
 }
+
+/* Phones: large portrait like desktop, with the role line and buttons below it. */
+@media (max-width: 600px) {
+    .hero { min-height: max(100svh, 38rem); justify-content: flex-start; padding-top: 6rem; }
+    .hero-figure-wrap { width: 100%; bottom: 8.5rem; }
+    .hero-figure { width: 100%; max-width: none; height: 52svh; max-height: 125vw; object-fit: contain; object-position: bottom; }
+    .hero-sub { bottom: 6rem; width: 100%; padding: 0 1rem; white-space: normal; font-size: .68rem; }
+    .hero-brand { left: 0; right: 0; bottom: 1.5rem; align-items: center; }
+    .hero-actions { margin-top: 0; flex-wrap: nowrap; justify-content: center; }
+    .hero-swatches, .scroll-cue { display: none; }
+}
