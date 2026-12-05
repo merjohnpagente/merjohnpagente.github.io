@@ -353,6 +353,9 @@ function App() {
                         <span>About this project</span>
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
                     </a>
+                    <div className="work-card__links">
+                        <a href="https://johntimer.vercel.app/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
+                    </div>
                 </article>
 
                 <article className="work-card" data-category="web" data-reveal>

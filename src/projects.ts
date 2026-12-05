@@ -58,7 +58,7 @@ export const PROJECTS: Project[] = [
             'Finish alarm when the countdown ends',
             'Android app built from the same codebase',
         ],
-        demo: null,
+        demo: 'https://johntimer.vercel.app/',
         source: null,
     },
     {
