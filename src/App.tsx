@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { withTransition } from './motion'
+import { shutterTransition } from './motion'
 import scriptRaw from './script.js?raw'
 import ProjectPage, { MissingProject } from './ProjectPage'
 import { ArrowRightIcon } from './icons'
@@ -30,28 +30,11 @@ function App() {
         return
       }
 
-      // The card thumbnail and the project image share one name, so one morphs into the other.
-      const thumb = (id: string | null) =>
-        id ? document.querySelector<HTMLElement>(`a[href="#/project/${CSS.escape(id)}"]`)
-              ?.closest('.work-card')?.querySelector<HTMLElement>('.work-card__thumb') ?? null : null
-      const leaving = thumb(to)
-      leaving?.style.setProperty('view-transition-name', 'project-media')
-      let returning: HTMLElement | null = null
-
-      withTransition(
-        () => {
-          leaving?.style.removeProperty('view-transition-name')
-          flushSync(() => setHash(next))
-          if (to) {
-            window.scrollTo({ top: 0, behavior: 'instant' })
-          } else {
-            document.getElementById(next.slice(1))?.scrollIntoView({ behavior: 'instant' })
-            returning = thumb(from)
-            returning?.style.setProperty('view-transition-name', 'project-media')
-          }
-        },
-        () => returning?.style.removeProperty('view-transition-name'),
-      )
+      void shutterTransition(() => {
+        flushSync(() => setHash(next))
+        if (to) window.scrollTo({ top: 0, behavior: 'instant' })
+        else document.getElementById(next.slice(1))?.scrollIntoView({ behavior: 'instant' })
+      })
     }
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
