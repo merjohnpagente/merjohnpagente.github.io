@@ -214,20 +214,36 @@ function App() {
         <>
 
         {/* HERO */}
-        <section className="hero2" id="top">
-            <div className="hero2__copy">
-                <p className="hero2__kicker">Merjohn Pagente · BSCS Student · Philippines</p>
-                <h1>I build <span>web</span> and <span>mobile</span> apps.</h1>
-                <p className="hero2__text">Web developer and UI/UX designer. I design and develop websites, web systems and Android apps.</p>
-                <div className="hero2__actions">
-                    <a href="#work" className="btn2 btn2--solid">View my projects</a>
-                    <a href="assets/resume.pdf" target="_blank" rel="noopener" className="btn2">Resume (PDF)</a>
-                    <a href="#connect" className="btn2 btn2--text">Hire me →</a>
+        <section className="hero" id="top">
+            <div className="hero-grid" aria-hidden="true"></div>
+            <div className="hero-type" aria-hidden="true">
+                <div className="hero-line">WELCOME</div>
+                <div className="hero-line">TO MY</div>
+                <div className="hero-line hero-line--accent hero-line--long">PORTFOLIO</div>
+            </div>
+            <h1 className="sr-only">Merjohn Pagente, Web Developer & Designer</h1>
+
+            <div className="hero-figure-wrap">
+                <img className="hero-figure" src="assets/hero.png" alt="Merjohn Pagente" fetchPriority="high" />
+            </div>
+
+            <div className="hero-glow" aria-hidden="true"></div>
+            <p className="hero-sub">Web Developer · UI/UX Designer · BSCS Student</p>
+            <div className="hero-brand">
+                <span className="hero-brand__name">Merjohn Pagente</span>
+                <span className="hero-brand__tag">I Build. I Design. I Deliver.</span>
+                <span className="hero-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <div className="hero-actions">
+                    <a href="#connect" className="btn-resume btn-resume--solid" aria-label="Hire Merjohn">
+                        <span className="btn-resume__label">Hire Me</span>
+                        <svg className="btn-resume__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+                    </a>
                 </div>
             </div>
-            <div className="hero2__figure">
-                <img src="assets/hero.png" alt="Merjohn Pagente" fetchPriority="high" />
-            </div>
+            {/* hero spark removed */}
+            <span className="hero-plus hero-plus--1" aria-hidden="true">+</span>
+            <span className="hero-plus hero-plus--2" aria-hidden="true">+</span>
+            <div className="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
         </section>
 
         {/* STATEMENT / MARQUEE */}
