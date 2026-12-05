@@ -4,7 +4,7 @@ import { shutterTransition } from './motion'
 import scriptRaw from './script.js?raw'
 import ProjectPage, { MissingProject } from './ProjectPage'
 import { ArrowRightIcon } from './icons'
-import { getProject } from './projects'
+import { getProject, PROJECTS } from './projects'
 import { getAge } from './age'
 
 function getProjectId(hash: string) {
@@ -13,6 +13,7 @@ function getProjectId(hash: string) {
 }
 
 function App() {
+  const [showAll, setShowAll] = useState(false)
   const [hash, setHash] = useState(() => window.location.hash)
   const projectId = getProjectId(hash)
   const project = projectId ? getProject(projectId) : null
@@ -213,36 +214,20 @@ function App() {
         <>
 
         {/* HERO */}
-        <section className="hero" id="top">
-            <div className="hero-grid" aria-hidden="true"></div>
-            <div className="hero-type" aria-hidden="true">
-                <div className="hero-line">WELCOME</div>
-                <div className="hero-line">TO MY</div>
-                <div className="hero-line hero-line--accent hero-line--long">PORTFOLIO</div>
-            </div>
-            <h1 className="sr-only">Merjohn Pagente, Web Developer & Designer</h1>
-
-            <div className="hero-figure-wrap">
-                <img className="hero-figure" src="assets/hero.png" alt="Merjohn Pagente" fetchPriority="high" />
-            </div>
-
-            <div className="hero-glow" aria-hidden="true"></div>
-            <p className="hero-sub">Web Developer · UI/UX Designer · BSCS Student</p>
-            <div className="hero-brand">
-                <span className="hero-brand__name">Merjohn Pagente</span>
-                <span className="hero-brand__tag">I Build. I Design. I Deliver.</span>
-                <span className="hero-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-                <div className="hero-actions">
-                    <a href="#connect" className="btn-resume btn-resume--solid" aria-label="Hire Merjohn">
-                        <span className="btn-resume__label">Hire Me</span>
-                        <svg className="btn-resume__arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-                    </a>
+        <section className="hero2" id="top">
+            <div className="hero2__copy">
+                <p className="hero2__kicker">Merjohn Pagente · BSCS Student · Philippines</p>
+                <h1>I build <span>web</span> and <span>mobile</span> apps.</h1>
+                <p className="hero2__text">Web developer and UI/UX designer. I design and develop websites, web systems and Android apps.</p>
+                <div className="hero2__actions">
+                    <a href="#work" className="btn2 btn2--solid">View my projects</a>
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener" className="btn2">Resume (PDF)</a>
+                    <a href="#connect" className="btn2 btn2--text">Hire me →</a>
                 </div>
             </div>
-            {/* hero spark removed */}
-            <span className="hero-plus hero-plus--1" aria-hidden="true">+</span>
-            <span className="hero-plus hero-plus--2" aria-hidden="true">+</span>
-            <div className="scroll-cue" aria-hidden="true"><span></span>Scroll</div>
+            <div className="hero2__figure">
+                <img src="assets/hero.png" alt="Merjohn Pagente" fetchPriority="high" />
+            </div>
         </section>
 
         {/* STATEMENT / MARQUEE */}
@@ -282,42 +267,101 @@ function App() {
             </div>
         </section>
 
-        {/* STATS */}
-        <section className="stats-section" id="stats">
+        <section className="info-section" id="skills">
             <span className="section-num" aria-hidden="true">02</span>
-            <div className="platform-marquee" aria-hidden="true">
-                <div className="platform-marquee__track">
-                    <span>Projects</span><span>GitHub</span><span>Code</span><span>Design</span><span>Build</span>
-                    <span>Projects</span><span>GitHub</span><span>Code</span><span>Design</span><span>Build</span>
+            <span className="eyebrow" data-reveal>Skills</span>
+            <h2 data-reveal>What I work with</h2>
+            <div className="info-grid">
+                <div className="info-card" data-reveal>
+                    <span className="info-card__kicker">Front end</span>
+                    <h3>Web interfaces</h3>
+                    <ul className="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li></ul>
+                </div>
+                <div className="info-card" data-reveal>
+                    <span className="info-card__kicker">Mobile</span>
+                    <h3>Android apps</h3>
+                    <ul className="chips"><li>Flutter</li><li>Dart</li></ul>
+                </div>
+                <div className="info-card" data-reveal>
+                    <span className="info-card__kicker">Back end</span>
+                    <h3>Data and APIs</h3>
+                    <ul className="chips"><li>Laravel</li><li>PHP</li><li>Node.js</li><li>Firebase</li><li>MySQL</li><li>MongoDB</li></ul>
                 </div>
             </div>
-            <div className="stat-grid">
-                <div className="stat-card" data-reveal>
-                    <span className="stat-platform">Focus</span>
-                    <span className="stat-number">100</span>
-                    <span className="stat-label">% Committed to Web Development</span>
+        </section>
+
+        <section className="info-section" id="services">
+            <span className="section-num" aria-hidden="true">03</span>
+            <span className="eyebrow" data-reveal>Services</span>
+            <h2 data-reveal>How I can help</h2>
+            <div className="info-grid">
+                <div className="info-card" data-reveal>
+                    <span className="info-card__kicker">01</span>
+                    <h3>Websites</h3>
+                    <p>Landing pages and portfolios that work on phones and desktops.</p>
                 </div>
-                <div className="stat-card" data-reveal>
-                    <span className="stat-platform">Skills</span>
-                    <span className="stat-number">8</span>
-                    <span className="stat-label">Core Technologies Mastered</span>
+                <div className="info-card" data-reveal>
+                    <span className="info-card__kicker">02</span>
+                    <h3>Web systems</h3>
+                    <p>Management and record systems with accounts and dashboards.</p>
                 </div>
+                <div className="info-card" data-reveal>
+                    <span className="info-card__kicker">03</span>
+                    <h3>Mobile apps</h3>
+                    <p>Android apps built with Flutter.</p>
+                </div>
+            </div>
+        </section>
+
+        {/* STATS */}
+        <section className="stats-section" id="stats">
+            <span className="section-num" aria-hidden="true">04</span>
+            <div className="stat-grid stat-grid--3">
                 <div className="stat-card" data-reveal>
                     <span className="stat-platform">Projects</span>
-                    <span className="stat-number">6</span>
-                    <span className="stat-label">Completed & Deployed Projects</span>
+                    <span className="stat-number">{PROJECTS.length}</span>
+                    <span className="stat-label">Projects in this portfolio</span>
+                </div>
+                <div className="stat-card" data-reveal>
+                    <span className="stat-platform">Try them</span>
+                    <span className="stat-number">{PROJECTS.filter((p) => p.demo).length}</span>
+                    <span className="stat-label">With a live demo or download</span>
                 </div>
                 <div className="stat-card" data-reveal>
                     <span className="stat-platform">Age</span>
                     <span className="stat-number">{getAge()}</span>
-                    <span className="stat-label">Years Old, Hungry to Learn More</span>
+                    <span className="stat-label">Years old, still learning</span>
                 </div>
+            </div>
+        </section>
+
+        <section className="info-section" id="cases">
+            <span className="section-num" aria-hidden="true">05</span>
+            <span className="eyebrow" data-reveal>Case studies</span>
+            <h2 data-reveal>Problems I worked on</h2>
+            <div className="case" data-reveal>
+                <h3>ClassCast</h3>
+                <dl>
+                    <div><dt>Problem</dt><dd>Classrooms where the Wi-Fi is weak or unavailable.</dd></div>
+                    <div><dt>Solution</dt><dd>The teacher’s phone or laptop is the server, and every student screen follows over a hotspot.</dd></div>
+                    <div><dt>My role</dt><dd>Design and development · Flutter, Dart, Shelf, WebSocket</dd></div>
+                </dl>
+                <a className="btn2" href="#/project/classcast">Read more</a>
+            </div>
+            <div className="case" data-reveal>
+                <h3>SyncTimer</h3>
+                <dl>
+                    <div><dt>Problem</dt><dd>A room needs to see the same countdown on different devices.</dd></div>
+                    <div><dt>Solution</dt><dd>A host controls one clock and viewers stay in sync through Firebase, on web or Android.</dd></div>
+                    <div><dt>My role</dt><dd>Design and development · React, Firebase, Capacitor</dd></div>
+                </dl>
+                <a className="btn2" href="#/project/synctimer">Read more</a>
             </div>
         </section>
 
         {/* WORK */}
         <section className="work-section" id="work">
-            <span className="section-num" aria-hidden="true">04</span>
+            <span className="section-num" aria-hidden="true">06</span>
             <span className="eyebrow" data-reveal>Featured Work</span>
             <h2 data-reveal>Projects I've brought to life.</h2>
             <p className="work-section-copy" data-reveal>
@@ -337,7 +381,7 @@ function App() {
                 <label htmlFor="f-design" className="filter-btn">Design</label>
             </div>
 
-            <div className="work-grid">
+            <div className={showAll ? 'work-grid is-open' : 'work-grid'}>
                 <article className="work-card" data-category="web" data-reveal>
                     <div className="work-card__thumb">
                         <img src="assets/synctimer.png" alt="SyncTimer" loading="lazy" />
@@ -555,11 +599,27 @@ function App() {
                     </div>
                 </article>
             </div>
+            <button type="button" className="btn2 show-more" aria-expanded={showAll} onClick={() => setShowAll(!showAll)}>
+                {showAll ? 'Show fewer' : `Show all ${PROJECTS.length} projects`}
+            </button>
+        </section>
+
+        <section className="info-section" id="education">
+            <span className="section-num" aria-hidden="true">07</span>
+            <span className="eyebrow" data-reveal>Education</span>
+            <h2 data-reveal>Where I study</h2>
+            <div className="info-grid">
+                <div className="info-card" data-reveal>
+                    <span className="info-card__kicker">Present</span>
+                    <h3>BS Computer Science</h3>
+                    <p>Tangub City Global College</p>
+                </div>
+            </div>
         </section>
 
         {/* CONNECT */}
         <section className="connect" id="connect">
-            <span className="section-num" aria-hidden="true">05</span>
+            <span className="section-num" aria-hidden="true">08</span>
             <div className="connect-watermark" aria-hidden="true">LET'S TALK</div>
             <div className="connect-inner">
                 <span className="eyebrow" data-reveal>Contact me</span>
