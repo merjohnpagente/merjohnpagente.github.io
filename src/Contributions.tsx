@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
 type Day = { date: string; count: number; level: number }
-type Data = { total: number; days: Day[] }
+type Year = { year: number; total: number; days: Day[] }
+type Data = { years: Year[] }
 
 const PROFILE = 'https://github.com/merjohnpagente'
 
@@ -29,26 +30,30 @@ function streaks(days: Day[]) {
 export default function Contributions() {
   const [data, setData] = useState<Data | null>(null)
   const [failed, setFailed] = useState(false)
+  const [selected, setSelected] = useState<number | null>(null)
   const scroller = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     fetch('contributions.json')
       .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then(setData)
+      .then((json: Data) => (json.years?.length ? setData(json) : Promise.reject()))
       .catch(() => setFailed(true))
   }, [])
 
-  // Small screens start at the most recent weeks.
+  const view = data?.years.find((y) => y.year === selected) ?? data?.years[0]
+  const isLatest = view !== undefined && view === data?.years[0]
+
+  // Small screens start at the most recent weeks of the current year.
   useEffect(() => {
     const el = scroller.current
-    if (el) el.scrollLeft = el.scrollWidth
-  }, [data])
+    if (el) el.scrollLeft = isLatest ? el.scrollWidth : 0
+  }, [view, isLatest])
 
-  const offset = data?.days.length ? new Date(`${data.days[0].date}T00:00:00Z`).getUTCDay() : 0
-  const weeks = data ? Math.ceil((data.days.length + offset) / 7) : 0
+  const offset = view?.days.length ? new Date(`${view.days[0].date}T00:00:00Z`).getUTCDay() : 0
+  const weeks = view ? Math.ceil((view.days.length + offset) / 7) : 0
 
   const months: { label: string; column: number }[] = []
-  data?.days.forEach((day, i) => {
+  view?.days.forEach((day, i) => {
     if (day.date.endsWith('-01')) {
       months.push({ label: format(day.date, { month: 'short' }), column: Math.floor((i + offset) / 7) + 1 })
     }
@@ -60,16 +65,26 @@ export default function Contributions() {
       <h2>My contributions</h2>
 
       <div className="gh-panel">
-        {data ? (
+        {data && view ? (
           <>
+            <div className="gh-years" role="group" aria-label="Year">
+              {data.years.map((y) => (
+                <button key={y.year} type="button" aria-pressed={y === view} onClick={() => setSelected(y.year)}>
+                  {y.year}
+                </button>
+              ))}
+            </div>
+
             <dl className="gh-summary">
-              <div><dt>In the last year</dt><dd>{data.total.toLocaleString('en-US')}</dd></div>
-              <div><dt>Current streak</dt><dd>{streaks(data.days).current}<small> days</small></dd></div>
-              <div><dt>Longest streak</dt><dd>{streaks(data.days).longest}<small> days</small></dd></div>
+              <div><dt>Contributions in {view.year}</dt><dd>{view.total.toLocaleString('en-US')}</dd></div>
+              {isLatest && (
+                <div><dt>Current streak</dt><dd>{streaks(view.days).current}<small> days</small></dd></div>
+              )}
+              <div><dt>Longest streak</dt><dd>{streaks(view.days).longest}<small> days</small></dd></div>
             </dl>
 
             <div className="gh-scroll" ref={scroller} tabIndex={0} role="img"
-              aria-label={`${data.total} GitHub contributions in the last year`}>
+              aria-label={`${view.total} GitHub contributions in ${view.year}`}>
               <div className="gh-chart" style={{ minWidth: weeks * 14 }}>
                 <div className="gh-months" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
                   {months.map((m) => (
@@ -77,7 +92,7 @@ export default function Contributions() {
                   ))}
                 </div>
                 <div className="gh-grid" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
-                  {data.days.map((day, i) => (
+                  {view.days.map((day, i) => (
                     <span key={day.date} className="gh-day" data-level={day.level}
                       style={i === 0 ? { gridRowStart: offset + 1 } : undefined}
                       title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${format(day.date, { month: 'short', day: 'numeric', year: 'numeric' })}`} />

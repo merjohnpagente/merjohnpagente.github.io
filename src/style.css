@@ -1102,3 +1102,7 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-legend { display: flex; align-items: center; gap: 4px; color: var(--cream-dim); }
 .gh-legend .gh-day { width: 11px; }
 .gh-note { color: var(--cream-dim); }
+.gh-years { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.75rem; }
+.gh-years button { font: 400 .85rem var(--font-body); color: var(--cream-dim); background: none; border: 1px solid var(--line); border-radius: 99px; padding: .45rem 1.1rem; cursor: pointer; }
+.gh-years button:hover { border-color: var(--gold); }
+.gh-years button[aria-pressed="true"] { background: var(--gold-bright); border-color: var(--gold-bright); color: #111; }
