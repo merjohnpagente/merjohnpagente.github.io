@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 type Day = { date: string; count: number; level: number }
 type Year = { year: number; total: number; days: Day[] }
-type Data = { years: Year[] }
+type Data = { updatedAt?: string; years: Year[] }
 
 const PROFILE = 'https://github.com/merjohnpagente'
 
@@ -33,11 +33,19 @@ export default function Contributions() {
   const [selected, setSelected] = useState<number | null>(null)
   const scroller = useRef<HTMLDivElement>(null)
 
+  // Reload the data when the visitor comes back to an open tab.
   useEffect(() => {
-    fetch('contributions.json')
-      .then((res) => (res.ok ? res.json() : Promise.reject()))
-      .then((json: Data) => (json.years?.length ? setData(json) : Promise.reject()))
-      .catch(() => setFailed(true))
+    const load = () =>
+      fetch('contributions.json', { cache: 'no-cache' })
+        .then((res) => (res.ok ? res.json() : Promise.reject()))
+        .then((json: Data) => (json.years?.length ? setData(json) : Promise.reject()))
+        .catch(() => setFailed(true))
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') void load()
+    }
+    void load()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
   }, [])
 
   const view = data?.years.find((y) => y.year === selected) ?? data?.years[0]
@@ -47,7 +55,7 @@ export default function Contributions() {
   useEffect(() => {
     const el = scroller.current
     if (el) el.scrollLeft = isLatest ? el.scrollWidth : 0
-  }, [view, isLatest])
+  }, [view?.year, isLatest])
 
   const offset = view?.days.length ? new Date(`${view.days[0].date}T00:00:00Z`).getUTCDay() : 0
   const weeks = view ? Math.ceil((view.days.length + offset) / 7) : 0
@@ -107,6 +115,11 @@ export default function Contributions() {
 
         <div className="gh-foot">
           <a href={PROFILE} target="_blank" rel="noopener">View profile on GitHub ↗</a>
+          {data?.updatedAt && (
+            <span className="gh-note">
+              Updated {new Date(data.updatedAt).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}
+            </span>
+          )}
           {data && (
             <span className="gh-legend" aria-hidden="true">
               Less {[0, 1, 2, 3, 4].map((l) => <i key={l} className="gh-day" data-level={l} />)} More

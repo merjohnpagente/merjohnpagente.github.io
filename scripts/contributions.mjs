@@ -36,6 +36,7 @@ try {
   const user = json.data?.user
   if (!user) throw new Error(JSON.stringify(json.errors ?? json))
   const data = {
+    updatedAt: now.toISOString(),
     years: years.map((year) => {
       const calendar = user[`y${year}`].contributionCalendar
       return {

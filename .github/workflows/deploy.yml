@@ -5,7 +5,7 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    - cron: '0 16 * * *' # daily, midnight in Manila
+    - cron: '17 * * * *' # hourly, to pick up new contributions
 
 permissions:
   contents: read
