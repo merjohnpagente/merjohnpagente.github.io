@@ -1,0 +1,104 @@
+import { useEffect, useRef, useState } from 'react'
+
+type Day = { date: string; count: number; level: number }
+type Data = { total: number; days: Day[] }
+
+const PROFILE = 'https://github.com/merjohnpagente'
+
+const format = (date: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' })
+
+function streaks(days: Day[]) {
+  let longest = 0
+  let run = 0
+  for (const day of days) {
+    run = day.count ? run + 1 : 0
+    longest = Math.max(longest, run)
+  }
+  // Today may still be empty, so it does not break the current streak.
+  let i = days.length - 1
+  if (i >= 0 && !days[i].count) i--
+  let current = 0
+  while (i >= 0 && days[i].count) {
+    current++
+    i--
+  }
+  return { current, longest }
+}
+
+export default function Contributions() {
+  const [data, setData] = useState<Data | null>(null)
+  const [failed, setFailed] = useState(false)
+  const scroller = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    fetch('contributions.json')
+      .then((res) => (res.ok ? res.json() : Promise.reject()))
+      .then(setData)
+      .catch(() => setFailed(true))
+  }, [])
+
+  // Small screens start at the most recent weeks.
+  useEffect(() => {
+    const el = scroller.current
+    if (el) el.scrollLeft = el.scrollWidth
+  }, [data])
+
+  const offset = data?.days.length ? new Date(`${data.days[0].date}T00:00:00Z`).getUTCDay() : 0
+  const weeks = data ? Math.ceil((data.days.length + offset) / 7) : 0
+
+  const months: { label: string; column: number }[] = []
+  data?.days.forEach((day, i) => {
+    if (day.date.endsWith('-01')) {
+      months.push({ label: format(day.date, { month: 'short' }), column: Math.floor((i + offset) / 7) + 1 })
+    }
+  })
+
+  return (
+    <section className="info-section" id="github">
+      <p className="eyebrow">GitHub</p>
+      <h2>My contributions</h2>
+
+      <div className="gh-panel">
+        {data ? (
+          <>
+            <dl className="gh-summary">
+              <div><dt>In the last year</dt><dd>{data.total.toLocaleString('en-US')}</dd></div>
+              <div><dt>Current streak</dt><dd>{streaks(data.days).current}<small> days</small></dd></div>
+              <div><dt>Longest streak</dt><dd>{streaks(data.days).longest}<small> days</small></dd></div>
+            </dl>
+
+            <div className="gh-scroll" ref={scroller} tabIndex={0} role="img"
+              aria-label={`${data.total} GitHub contributions in the last year`}>
+              <div className="gh-chart" style={{ minWidth: weeks * 14 }}>
+                <div className="gh-months" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
+                  {months.map((m) => (
+                    <span key={m.column} style={{ gridColumnStart: m.column }}>{m.label}</span>
+                  ))}
+                </div>
+                <div className="gh-grid" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
+                  {data.days.map((day, i) => (
+                    <span key={day.date} className="gh-day" data-level={day.level}
+                      style={i === 0 ? { gridRowStart: offset + 1 } : undefined}
+                      title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${format(day.date, { month: 'short', day: 'numeric', year: 'numeric' })}`} />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <p className="gh-note">{failed ? 'The activity chart is not available right now.' : 'Loading activity…'}</p>
+        )}
+
+        <div className="gh-foot">
+          <a href={PROFILE} target="_blank" rel="noopener">View profile on GitHub ↗</a>
+          {data && (
+            <span className="gh-legend" aria-hidden="true">
+              Less {[0, 1, 2, 3, 4].map((l) => <i key={l} className="gh-day" data-level={l} />)} More
+            </span>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

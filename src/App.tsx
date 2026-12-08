@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { shutterTransition } from './motion'
 import scriptRaw from './script.js?raw'
+import Contributions from './Contributions'
 import ProjectPage, { MissingProject } from './ProjectPage'
 import { ArrowRightIcon } from './icons'
 import { getProject, PROJECTS } from './projects'
@@ -165,6 +166,7 @@ function App() {
                     <ul className="nav-dropdown__menu" id="workMenu" role="menu" aria-labelledby="workMenuBtn">
                         <li role="none"><a role="menuitem" href="#work">Projects</a></li>
                         <li role="none"><a role="menuitem" href="#stats">By the Numbers</a></li>
+                        <li role="none"><a role="menuitem" href="#github">GitHub Activity</a></li>
                         <li role="none"><a role="menuitem" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
                     </ul>
                 </div>
@@ -199,6 +201,7 @@ function App() {
                 <ul className="nav-dropdown__menu" id="workMenuMobile" role="menu" aria-labelledby="workMenuBtnMobile">
                     <li role="none"><a role="menuitem" href="#work">Projects</a></li>
                     <li role="none"><a role="menuitem" href="#stats">By the Numbers</a></li>
+                    <li role="none"><a role="menuitem" href="#github">GitHub Activity</a></li>
                     <li role="none"><a role="menuitem" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
                 </ul>
             </div>
@@ -353,6 +356,8 @@ function App() {
                 </div>
             </div>
         </section>
+
+        <Contributions />
 
         <section className="info-section" id="cases">
             <span className="section-num" aria-hidden="true">05</span>
