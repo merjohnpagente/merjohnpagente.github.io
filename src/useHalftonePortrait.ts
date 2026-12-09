@@ -1,11 +1,11 @@
 import { useEffect } from 'react'
 
-type Dot = { hx: number; hy: number; x: number; y: number; vx: number; vy: number; color: string }
+type Dot = { hx: number; hy: number; x: number; y: number; color: string }
 
 const GAP = 3.5
-const REACH = 90
+const RADIUS = 160 // size of the hover circle
 
-/** On hover the portrait becomes fine pixels that part around the cursor. */
+/** The photo stays sharp; a circle at the cursor opens it, with pixels gathered on the rim. */
 export function useHalftonePortrait(active: boolean) {
   useEffect(() => {
     if (!active) return
@@ -24,6 +24,8 @@ export function useHalftonePortrait(active: boolean) {
     let dots: Dot[] = []
     let mouse: { x: number; y: number } | null = null
     let frame = 0
+    let radius = 0
+    const center = { x: 0, y: 0 }
     let width = 0
     let height = 0
 
@@ -56,41 +58,42 @@ export function useHalftonePortrait(active: boolean) {
           const i = (Math.floor(y) * width + Math.floor(x)) * 4
           if (data[i + 3] < 128) continue
           const [r, g, b] = [data[i], data[i + 1], data[i + 2]]
-          dots.push({ hx: x, hy: y, x, y, vx: 0, vy: 0, color: `rgb(${r},${g},${b})` })
+          dots.push({ hx: x, hy: y, x, y, color: `rgb(${r},${g},${b})` })
         }
       }
       return true
     }
 
     const tick = () => {
-      let moving = false
+      radius += ((mouse ? RADIUS : 0) - radius) * 0.18
+      if (mouse) {
+        center.x += (mouse.x - center.x) * 0.35
+        center.y += (mouse.y - center.y) * 0.35
+      }
       ctx.clearRect(0, 0, width, height)
       for (const d of dots) {
-        if (mouse) {
-          const dx = d.x - mouse.x
-          const dy = d.y - mouse.y
-          const dist = Math.hypot(dx, dy)
-          if (dist < REACH && dist > 0) {
-            const push = (1 - dist / REACH) * 3
-            d.vx += (dx / dist) * push
-            d.vy += (dy / dist) * push
-          }
-        }
-        d.vx = (d.vx + (d.hx - d.x) * 0.05) * 0.82
-        d.vy = (d.vy + (d.hy - d.y) * 0.05) * 0.82
-        d.x += d.vx
-        d.y += d.vy
-        if (Math.abs(d.vx) + Math.abs(d.vy) > 0.05) moving = true
+        const dx = d.hx - center.x
+        const dy = d.hy - center.y
+        const home = Math.hypot(dx, dy)
+        // Pixels inside the circle move out to its rim; the rest stay put.
+        const inside = home < radius
+        const scale = inside && home > 0 ? (radius * 0.78 + home * 0.22) / home : 1
+        d.x += (center.x + dx * scale - d.x) * (inside ? 0.25 : 1)
+        d.y += (center.y + dy * scale - d.y) * (inside ? 0.25 : 1)
+        if (!inside) continue // the real photo shows here
         ctx.fillStyle = d.color
-        // Slightly oversized squares leave no gaps, so it still reads as the photo.
         ctx.fillRect(d.x - GAP / 2, d.y - GAP / 2, GAP + 0.4, GAP + 0.4)
       }
+      img.style.maskImage = `radial-gradient(circle at ${center.x}px ${center.y}px, transparent ${radius}px, #000 ${radius + 1}px)`
       // Follow the scroll drift applied to the photo.
       canvas.style.translate = img.style.translate
-      frame = mouse || moving ? requestAnimationFrame(tick) : 0
-      if (!frame) {
-        img.classList.remove('is-dotted')
-        canvas.classList.remove('is-on')
+      if (mouse || radius > 1) {
+        frame = requestAnimationFrame(tick)
+      } else {
+        frame = 0
+        radius = 0
+        img.style.maskImage = ''
+        ctx.clearRect(0, 0, width, height)
       }
     }
 
@@ -98,9 +101,10 @@ export function useHalftonePortrait(active: boolean) {
       if (!dots.length && !build()) return
       const box = img.getBoundingClientRect()
       mouse = { x: e.clientX - box.left, y: e.clientY - box.top }
-      img.classList.add('is-dotted')
-      canvas.classList.add('is-on')
-      if (!frame) frame = requestAnimationFrame(tick)
+      if (!frame) {
+        Object.assign(center, mouse)
+        frame = requestAnimationFrame(tick)
+      }
     }
     const leave = () => {
       mouse = null
@@ -117,7 +121,7 @@ export function useHalftonePortrait(active: boolean) {
       img.removeEventListener('pointermove', move)
       img.removeEventListener('pointerleave', leave)
       window.removeEventListener('resize', reset)
-      img.classList.remove('is-dotted')
+      img.style.maskImage = ''
       delete img.dataset.fx
       canvas.remove()
     }
