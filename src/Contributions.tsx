@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useSnake } from './useSnake'
 
 type Day = { date: string; count: number; level: number }
 type Year = { year: number; total: number; days: Day[] }
@@ -60,6 +61,8 @@ export default function Contributions() {
   const offset = view?.days.length ? new Date(`${view.days[0].date}T00:00:00Z`).getUTCDay() : 0
   const weeks = view ? Math.ceil((view.days.length + offset) / 7) : 0
 
+  const snake = useSnake(view?.days.map((d) => d.count) ?? [], offset, scroller)
+
   const months: { label: string; column: number }[] = []
   view?.days.forEach((day, i) => {
     if (day.date.endsWith('-01')) {
@@ -101,7 +104,9 @@ export default function Contributions() {
                 </div>
                 <div className="gh-grid" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
                   {view.days.map((day, i) => (
-                    <span key={day.date} className="gh-day" data-level={day.level}
+                    <span key={day.date} className="gh-day"
+                      data-level={snake.eaten.has(i + offset) ? 0 : day.level}
+                      data-snake={snake.body.get(i + offset)}
                       style={i === 0 ? { gridRowStart: offset + 1 } : undefined}
                       title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${format(day.date, { month: 'short', day: 'numeric', year: 'numeric' })}`} />
                   ))}
