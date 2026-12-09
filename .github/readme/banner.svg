@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 120" width="760" height="120" role="img" aria-label="Looking for a web developer? Visit my portfolio">
+  <rect width="760" height="120" rx="22" fill="#0a0a0a"/>
+  <rect x="1.5" y="1.5" width="757" height="117" rx="20.5" fill="none" stroke="#d1621f" stroke-width="3"/>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="40" y="54" font-size="30" font-weight="800" fill="#f3ede1">Looking for a web developer?</text>
+    <text x="40" y="86" font-size="18" fill="#c9c3b6">Projects, resume and contact in one place.</text>
+    <rect x="530" y="30" width="194" height="60" rx="30" fill="#f4913f"/>
+    <text x="627" y="68" font-size="21" font-weight="700" fill="#0a0a0a" text-anchor="middle">Visit site  →</text>
+  </g>
+</svg>
