@@ -1122,3 +1122,7 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-months { overflow-x: clip; }
 /* Hover effect from useHalftonePortrait.ts. */
 .hero-dots { position: absolute; pointer-events: none; }
+
+/* ========== 3D BACKGROUND ========== */
+.scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .6; }
+@media (max-width: 860px) { .scene3d { opacity: .4; } }

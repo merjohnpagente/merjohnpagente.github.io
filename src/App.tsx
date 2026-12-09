@@ -9,6 +9,7 @@ import { getProject, PROJECTS } from './projects'
 import { getAge } from './age'
 import { useHeroDrift } from './useHeroDrift'
 import { useHalftonePortrait } from './useHalftonePortrait'
+import Scene3D from './Scene3D'
 
 function getProjectId(hash: string) {
   const match = hash.match(/^#\/project\/([^/?#]+)/)
@@ -74,6 +75,7 @@ function App() {
   }, [])
   return (
     <>
+<Scene3D />
 <div className="bg-fx" aria-hidden="true">
         <svg className="bg-fx__svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
             <defs>
