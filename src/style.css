@@ -1120,7 +1120,8 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-scroll { scrollbar-width: none; }
 .gh-scroll::-webkit-scrollbar { display: none; }
 .gh-months { overflow-x: clip; }
-/* Smaller portrait on desktop so the big type behind stays readable. */
-@media (min-width: 861px) {
-    .hero-figure { max-height: 60svh; }
+/* Hovering the portrait fades it so the big type behind shows through. */
+@media (hover: hover) {
+    .hero-figure { transition: opacity .45s ease; }
+    .hero-figure:hover { opacity: .15; }
 }
