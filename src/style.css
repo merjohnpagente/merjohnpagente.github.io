@@ -1122,5 +1122,5 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-months { overflow-x: clip; }
 /* Smaller portrait on desktop so the big type behind stays readable. */
 @media (min-width: 861px) {
-    .hero-figure { max-height: 52svh; }
+    .hero-figure { max-height: 60svh; }
 }
