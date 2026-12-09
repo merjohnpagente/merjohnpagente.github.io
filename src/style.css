@@ -1125,3 +1125,9 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
     .hero-figure { transition: opacity .45s ease; }
     .hero-figure:hover { opacity: .15; }
 }
+/* With the halftone effect active, the dots replace the plain fade. */
+.hero-figure[data-fx] { transition: opacity .2s ease; }
+.hero-figure[data-fx]:hover { opacity: 1; }
+.hero-figure[data-fx].is-dotted { opacity: 0; }
+.hero-dots { position: absolute; pointer-events: none; opacity: 0; transition: opacity .2s ease; overflow: visible; }
+.hero-dots.is-on { opacity: 1; }
