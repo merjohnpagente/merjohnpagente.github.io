@@ -1120,7 +1120,8 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-scroll { scrollbar-width: none; }
 .gh-scroll::-webkit-scrollbar { display: none; }
 .gh-months { overflow-x: clip; }
-/* Hovering the portrait brings the big type to the front; the photo stays untouched. */
-@media (hover: hover) {
-    .hero:has(.hero-figure:hover) .hero-type { z-index: 3; }
-}
+/* Hover effect from useHalftonePortrait.ts. */
+.hero-figure[data-fx] { transition: opacity .15s ease; }
+.hero-figure[data-fx].is-dotted { opacity: 0; }
+.hero-dots { position: absolute; pointer-events: none; opacity: 0; overflow: visible; }
+.hero-dots.is-on { opacity: 1; }
