@@ -29,20 +29,13 @@
 
 ---
 
-## How it works
+## About the portfolio
 
-| | | |
-|---|---|---|
-| **1. Push to `main`** | **2. GitHub builds** | **3. Site goes live** |
-| Edit the code and commit. | Actions fetches the contribution data and runs the Vite build. | GitHub Pages publishes the new version. |
-
-## What you get
-
-- **Hero hover effect.** A circle follows the cursor and opens the photo to show the type behind it.
-- **GitHub contributions.** Last year and 2023 onwards, with streaks and a snake animation.
-- **Case studies** that start with the problem, then the solution.
-- **Project pages** with features, tech stack and live demos.
-- **Works on desktop and phone**, with reduced-motion support.
+- **About me:** background, skills, services and education.
+- **Case studies:** the problem, the solution and my role.
+- **Projects:** web and mobile apps with details and live demos.
+- **GitHub activity:** my contributions by year.
+- **Resume and contact:** download my resume or send a message.
 
 ## Featured projects
 
@@ -53,47 +46,3 @@
 | **FitCore Gym** | Gym management on the web | [Demo](https://fitcoregyms.vercel.app) |
 | **FitCore GMS App** | Android app for FitCore | [Download](https://github.com/merjohnpagente/fitcore-android/releases/latest) |
 | **Trackmate** | Consent-based live location sharing | [Demo](https://trackmatemjsdev.vercel.app/) |
-
----
-
-## Run it on your computer
-
-```sh
-npm install
-npm run dev
-```
-
-| Command | Does |
-|---|---|
-| `npm run build` | Type-check and build into `dist/` |
-| `npm run preview` | Serve the built site |
-| `npm run lint` | Lint with Oxlint |
-
-## GitHub contribution data
-
-`scripts/contributions.mjs` runs inside the **Deploy to GitHub Pages** workflow
-using the workflow's own token, so no token is stored in the site. It writes
-`public/contributions.json`, which is not committed. A local run without that
-file shows a link to the GitHub profile instead of the chart.
-
-The data refreshes on every push and on a manual run (**Actions → Deploy to
-GitHub Pages → Run workflow**). An hourly schedule is also set, though GitHub
-may delay or skip scheduled runs.
-
-## Project structure
-
-```text
-index.html                  # page shell and splash screen
-src/
-  App.tsx                   # home page sections
-  ProjectPage.tsx           # one page per project
-  projects.ts               # project data
-  Contributions.tsx         # GitHub chart
-  useSnake.ts               # snake animation
-  useHeroDrift.ts           # smooth hero scroll on desktop
-  useHalftonePortrait.ts    # hero hover effect
-  style.css                 # all styles
-scripts/contributions.mjs   # fetches contribution data
-public/assets/              # images and resume
-.github/workflows/          # build and deploy
-```
