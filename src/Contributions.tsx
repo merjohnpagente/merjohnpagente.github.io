@@ -10,6 +10,23 @@ const LAST_YEAR = 0
 
 const PROFILE = 'https://github.com/merjohnpagente'
 
+// Only the GitHub Pages build creates the data file, so other hosts (Vercel) read it from there.
+const SOURCES = ['contributions.json', 'https://merjohnpagente.github.io/contributions.json']
+
+async function fetchData(): Promise<Data> {
+  for (const url of SOURCES) {
+    try {
+      const res = await fetch(url, { cache: 'no-cache' })
+      if (!res.ok) continue
+      const json: Data = await res.json()
+      if (json.years?.length) return json
+    } catch {
+      // Try the next source.
+    }
+  }
+  throw new Error('No contribution data')
+}
+
 const format = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' })
 
@@ -40,9 +57,8 @@ export default function Contributions() {
   // Reload the data when the visitor comes back to an open tab.
   useEffect(() => {
     const load = () =>
-      fetch('contributions.json', { cache: 'no-cache' })
-        .then((res) => (res.ok ? res.json() : Promise.reject()))
-        .then((json: Data) => (json.years?.length ? setData(json) : Promise.reject()))
+      fetchData()
+        .then(setData)
         .catch(() => setFailed(true))
     const onVisible = () => {
       if (document.visibilityState === 'visible') void load()
