@@ -7,6 +7,7 @@ import ProjectPage, { MissingProject } from './ProjectPage'
 import { ArrowRightIcon } from './icons'
 import { getProject, PROJECTS } from './projects'
 import { getAge } from './age'
+import { useHeroDrift } from './useHeroDrift'
 
 function getProjectId(hash: string) {
   const match = hash.match(/^#\/project\/([^/?#]+)/)
@@ -18,6 +19,7 @@ function App() {
   const [hash, setHash] = useState(() => window.location.hash)
   const projectId = getProjectId(hash)
   const project = projectId ? getProject(projectId) : null
+  useHeroDrift(!projectId)
 
   useEffect(() => {
     let current = window.location.hash

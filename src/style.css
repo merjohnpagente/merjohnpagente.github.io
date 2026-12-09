@@ -1018,11 +1018,16 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .shutter b::after { top: 100%; }
 
 /* Hero depth: type and portrait move at different speeds while scrolling away. */
-@media (prefers-reduced-motion: no-preference) {
+/* Desktop is eased in useHeroDrift.ts; smaller screens use the CSS timeline. */
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
         .hero-type { animation: heroTypeDrift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
         .hero-figure { animation: heroFigureDrift linear both; animation-timeline: scroll(root); animation-range: 0 100vh; }
     }
+}
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+    .hero-figure { will-change: translate; }
+    .hero-type { will-change: translate, opacity; }
 }
 @keyframes heroTypeDrift { to { translate: 0 18vh; opacity: .25; } }
 @keyframes heroFigureDrift { to { translate: 0 -12vh; } }
