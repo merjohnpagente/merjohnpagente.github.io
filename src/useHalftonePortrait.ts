@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 type Dot = { hx: number; hy: number; x: number; y: number; color: string }
 
 const GAP = 3.5
-const RADIUS = 160 // size of the hover circle
+const RADIUS = 100 // size of the hover circle
 
 /** The photo stays sharp; a circle at the cursor opens it, with pixels gathered on the rim. */
 export function useHalftonePortrait(active: boolean) {
