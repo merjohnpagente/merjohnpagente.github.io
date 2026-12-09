@@ -301,7 +301,7 @@ function App() {
                 <div className="info-card" data-reveal>
                     <span className="info-card__kicker">Front end</span>
                     <h3>Web interfaces</h3>
-                    <ul className="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Tailwind CSS</li></ul>
+                    <ul className="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Vite</li><li>Tailwind CSS</li></ul>
                 </div>
                 <div className="info-card" data-reveal>
                     <span className="info-card__kicker">Mobile</span>
