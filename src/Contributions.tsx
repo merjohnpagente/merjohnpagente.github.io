@@ -3,7 +3,10 @@ import { useSnake } from './useSnake'
 
 type Day = { date: string; count: number; level: number }
 type Year = { year: number; total: number; days: Day[] }
-type Data = { updatedAt?: string; years: Year[] }
+type Data = { updatedAt?: string; lastYear?: Omit<Year, 'year'>; years: Year[] }
+
+// Year 0 stands for the rolling last 12 months.
+const LAST_YEAR = 0
 
 const PROFILE = 'https://github.com/merjohnpagente'
 
@@ -49,8 +52,12 @@ export default function Contributions() {
     return () => document.removeEventListener('visibilitychange', onVisible)
   }, [])
 
-  const view = data?.years.find((y) => y.year === selected) ?? data?.years[0]
-  const isLatest = view !== undefined && view === data?.years[0]
+  const periods: Year[] = data
+    ? [...(data.lastYear ? [{ year: LAST_YEAR, ...data.lastYear }] : []), ...data.years]
+    : []
+  const view = periods.find((y) => y.year === selected) ?? periods[0]
+  const isLatest = view !== undefined && (view.year === LAST_YEAR || view.year === data?.years[0].year)
+  const period = view?.year === LAST_YEAR ? 'the last year' : String(view?.year)
 
   // Small screens start at the most recent weeks of the current year.
   useEffect(() => {
@@ -79,15 +86,15 @@ export default function Contributions() {
         {data && view ? (
           <>
             <div className="gh-years" role="group" aria-label="Year">
-              {data.years.map((y) => (
-                <button key={y.year} type="button" aria-pressed={y === view} onClick={() => setSelected(y.year)}>
-                  {y.year}
+              {periods.map((y) => (
+                <button key={y.year} type="button" aria-pressed={y.year === view.year} onClick={() => setSelected(y.year)}>
+                  {y.year === LAST_YEAR ? 'Last year' : y.year}
                 </button>
               ))}
             </div>
 
             <dl className="gh-summary">
-              <div><dt>Contributions in {view.year}</dt><dd>{view.total.toLocaleString('en-US')}</dd></div>
+              <div><dt>Contributions in {period}</dt><dd>{view.total.toLocaleString('en-US')}</dd></div>
               {isLatest && (
                 <div><dt>Current streak</dt><dd>{streaks(view.days).current}<small> days</small></dd></div>
               )}
@@ -95,7 +102,7 @@ export default function Contributions() {
             </dl>
 
             <div className="gh-scroll" ref={scroller} tabIndex={0} role="img"
-              aria-label={`${view.total} GitHub contributions in ${view.year}`}>
+              aria-label={`${view.total} GitHub contributions in ${period}`}>
               <div className="gh-chart" style={{ minWidth: weeks * 14 }}>
                 <div className="gh-months" style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}>
                   {months.map((m) => (

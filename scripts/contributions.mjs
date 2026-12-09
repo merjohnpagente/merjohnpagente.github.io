@@ -8,8 +8,15 @@ const now = new Date()
 const years = Array.from({ length: now.getUTCFullYear() - FIRST_YEAR + 1 }, (_, i) => now.getUTCFullYear() - i)
 
 // One aliased collection per calendar year.
+// "lastYear" has no range: it is the same rolling window the GitHub profile shows.
 const query = `query($login: String!) {
   user(login: $login) {
+    lastYear: contributionsCollection {
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount contributionLevel } }
+      }
+    }
     ${years
       .map((year) => {
         const to = year === now.getUTCFullYear() ? now.toISOString() : `${year}-12-31T23:59:59Z`
@@ -35,25 +42,23 @@ try {
   const json = await res.json()
   const user = json.data?.user
   if (!user) throw new Error(JSON.stringify(json.errors ?? json))
+  const toPeriod = ({ contributionCalendar: calendar }) => ({
+    total: calendar.totalContributions,
+    days: calendar.weeks.flatMap((week) =>
+      week.contributionDays.map((d) => ({
+        date: d.date,
+        count: d.contributionCount,
+        level: LEVELS.indexOf(d.contributionLevel),
+      })),
+    ),
+  })
   const data = {
     updatedAt: now.toISOString(),
-    years: years.map((year) => {
-      const calendar = user[`y${year}`].contributionCalendar
-      return {
-        year,
-        total: calendar.totalContributions,
-        days: calendar.weeks.flatMap((week) =>
-          week.contributionDays.map((d) => ({
-            date: d.date,
-            count: d.contributionCount,
-            level: LEVELS.indexOf(d.contributionLevel),
-          })),
-        ),
-      }
-    }),
+    lastYear: toPeriod(user.lastYear),
+    years: years.map((year) => ({ year, ...toPeriod(user[`y${year}`]) })),
   }
   await writeFile('public/contributions.json', JSON.stringify(data))
-  console.log(data.years.map((y) => `${y.year}: ${y.total}`).join(', '))
+  console.log(`last year: ${data.lastYear.total}, ` + data.years.map((y) => `${y.year}: ${y.total}`).join(', '))
 } catch (error) {
   // Never block a deploy: the section falls back to a profile link.
   console.warn(`::warning::Contributions not fetched: ${error.message}`)
