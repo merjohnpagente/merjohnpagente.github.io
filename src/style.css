@@ -1111,8 +1111,8 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-years button { font: 400 .85rem var(--font-body); color: var(--cream-dim); background: none; border: 1px solid var(--line); border-radius: 99px; padding: .45rem 1.1rem; cursor: pointer; }
 .gh-years button:hover { border-color: var(--gold); }
 .gh-years button[aria-pressed="true"] { background: var(--gold-bright); border-color: var(--gold-bright); color: #111; }
-.gh-day[data-snake] { background: var(--cyan); }
-.gh-day[data-snake="0"] { background: #fff; border-radius: 4px; box-shadow: 0 0 8px var(--cyan); }
+.gh-day[data-snake] { background: var(--cream); }
+.gh-day[data-snake="0"] { background: #fff; border-radius: 4px; box-shadow: 0 0 8px var(--cream); }
 .gh-day[data-snake="2"] { opacity: .85; }
 .gh-day[data-snake="3"] { opacity: .7; }
 .gh-day[data-snake="4"] { opacity: .55; }
