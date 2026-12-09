@@ -8,7 +8,6 @@ import { ArrowRightIcon } from './icons'
 import { getProject, PROJECTS } from './projects'
 import { getAge } from './age'
 import { useHeroDrift } from './useHeroDrift'
-import { useHalftonePortrait } from './useHalftonePortrait'
 
 function getProjectId(hash: string) {
   const match = hash.match(/^#\/project\/([^/?#]+)/)
@@ -21,7 +20,6 @@ function App() {
   const projectId = getProjectId(hash)
   const project = projectId ? getProject(projectId) : null
   useHeroDrift(!projectId)
-  useHalftonePortrait(!projectId)
 
   useEffect(() => {
     let current = window.location.hash

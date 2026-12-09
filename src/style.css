@@ -1120,14 +1120,7 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-scroll { scrollbar-width: none; }
 .gh-scroll::-webkit-scrollbar { display: none; }
 .gh-months { overflow-x: clip; }
-/* Hovering the portrait fades it so the big type behind shows through. */
+/* Hovering the portrait brings the big type to the front; the photo stays untouched. */
 @media (hover: hover) {
-    .hero-figure { transition: opacity .45s ease; }
-    .hero-figure:hover { opacity: .15; }
+    .hero:has(.hero-figure:hover) .hero-type { z-index: 3; }
 }
-/* With the halftone effect active, the dots replace the plain fade. */
-.hero-figure[data-fx] { transition: opacity .2s ease; }
-.hero-figure[data-fx]:hover { opacity: 1; }
-.hero-figure[data-fx].is-dotted { opacity: 0; }
-.hero-dots { position: absolute; pointer-events: none; opacity: 0; transition: opacity .2s ease; overflow: visible; }
-.hero-dots.is-on { opacity: 1; }
