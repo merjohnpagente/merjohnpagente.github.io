@@ -1116,3 +1116,7 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .gh-day[data-snake="2"] { opacity: .85; }
 .gh-day[data-snake="3"] { opacity: .7; }
 .gh-day[data-snake="4"] { opacity: .55; }
+/* No visible scrollbar; phones can still swipe the chart. */
+.gh-scroll { scrollbar-width: none; }
+.gh-scroll::-webkit-scrollbar { display: none; }
+.gh-months { overflow-x: clip; }
