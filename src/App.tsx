@@ -368,7 +368,7 @@ function App() {
             <div className="case" data-reveal>
                 <h3>ClassCast</h3>
                 <dl>
-                    <div><dt>Problem</dt><dd>Classrooms where the Wi-Fi is weak or unavailable.</dd></div>
+                    <div><dt>Problem</dt><dd>With no projector, TV or Wi-Fi in the room, students can’t see the slides or follow the teacher’s or reporter’s discussion.</dd></div>
                     <div><dt>Solution</dt><dd>The teacher’s phone or laptop is the server, and every student screen follows over a hotspot.</dd></div>
                     <div><dt>My role</dt><dd>Design and development · Flutter, Dart, Shelf, WebSocket</dd></div>
                 </dl>

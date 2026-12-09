@@ -145,7 +145,7 @@ export const PROJECTS: Project[] = [
         tag: 'Website',
         image: 'assets/classcast.png',
         summary: 'Offline classroom casting: turn a phone or laptop into a local server and keep every student on the same page, with no internet.',
-        about: "ClassCast is an offline classroom casting platform. The teacher's phone or laptop becomes the classroom server: students join over the same Wi-Fi or hotspot and follow the presentation live. It opens real PDF, PowerPoint, Word, Excel, image and video files, and keeps every screen on the same page without an internet connection or an account. The goal was to make classroom technology work in rooms where the Wi-Fi is weak or unavailable.",
+        about: "ClassCast is an offline classroom casting platform. The teacher's phone or laptop becomes the classroom server: students join over the same Wi-Fi or hotspot and follow the presentation live. It opens real PDF, PowerPoint, Word, Excel, image and video files, and keeps every screen on the same page without an internet connection or an account. It solves a common classroom problem: with no projector, TV or Wi-Fi, students cannot see the slides or follow the discussion of the teacher or reporter. With ClassCast, each student follows along on their own device over a hotspot.",
         stack: ['Flutter', 'Dart', 'Shelf', 'WebSocket', 'HTML/CSS/JS'],
         backend: {
             name: 'Dart Shelf server + WebSocket',
