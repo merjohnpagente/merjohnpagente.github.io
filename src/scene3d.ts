@@ -4,6 +4,18 @@ const GOLD = 0xd1621f
 const BRIGHT = 0xf4913f
 const CREAM = 0xf3ede1
 
+const glowTexture = (inner: string, outer: string) => {
+  const c = document.createElement('canvas')
+  c.width = c.height = 128
+  const g = c.getContext('2d')!
+  const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64)
+  grad.addColorStop(0, inner)
+  grad.addColorStop(1, outer)
+  g.fillStyle = grad
+  g.fillRect(0, 0, 128, 128)
+  return new THREE.CanvasTexture(c)
+}
+
 /** A wireframe orb, rings and a particle field that react to scroll and the mouse. */
 export function startScene(canvas: HTMLCanvasElement) {
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -20,15 +32,39 @@ export function startScene(canvas: HTMLCanvasElement) {
   const material = (color: number, opacity: number) =>
     new THREE.LineBasicMaterial({ color, transparent: true, opacity, depthWrite: false })
 
+  const lightMap = glowTexture('rgba(255,236,210,1)', 'rgba(255,170,90,0)')
+
   // Orb
   const orb = new THREE.Group()
   const shell = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.7, 1)), material(BRIGHT, 0.75))
   const core = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.05, 0)), material(CREAM, 0.35))
   const nodes = new THREE.Points(
     new THREE.IcosahedronGeometry(1.7, 1),
-    new THREE.PointsMaterial({ color: CREAM, size: 0.07, transparent: true, opacity: 0.9, depthWrite: false }),
+    new THREE.PointsMaterial({ color: CREAM, size: 0.14, map: lightMap, transparent: true, opacity: 0.3, depthWrite: false, blending: THREE.AdditiveBlending }),
   )
   orb.add(shell, core, nodes)
+
+  // Soft rim light: faces glow where they turn away from the viewer.
+  const rim = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(1.68, 3),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      uniforms: { tint: { value: new THREE.Color(BRIGHT) } },
+      vertexShader: `varying vec3 n; varying vec3 v;
+        void main(){ n = normalize(normalMatrix * normal); vec4 p = modelViewMatrix * vec4(position,1.0); v = normalize(-p.xyz); gl_Position = projectionMatrix * p; }`,
+      fragmentShader: `uniform vec3 tint; varying vec3 n; varying vec3 v;
+        void main(){ float f = pow(1.0 - abs(dot(n, v)), 2.2); gl_FragColor = vec4(tint * f * 1.5, f * 0.7); }`,
+    }),
+  )
+  orb.add(rim)
+
+  const halo = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: glowTexture('rgba(244,145,63,.55)', 'rgba(244,145,63,0)'), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+  )
+  halo.scale.setScalar(8)
+  orb.add(halo)
 
   const ringA = new THREE.Mesh(
     new THREE.TorusGeometry(2.6, 0.012, 8, 180),
@@ -41,6 +77,17 @@ export function startScene(canvas: HTMLCanvasElement) {
   ringA.rotation.x = 1.2
   ringB.rotation.set(0.5, 0.6, 0)
   orb.add(ringA, ringB)
+
+  // Small lights travelling around the rings.
+  const makeLight = (size: number) => {
+    const l = new THREE.Sprite(new THREE.SpriteMaterial({ map: lightMap, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }))
+    l.scale.setScalar(size)
+    return l
+  }
+  const lightA = makeLight(0.55)
+  const lightB = makeLight(0.4)
+  ringA.add(lightA)
+  ringB.add(lightB)
   scene.add(orb)
 
   // Particle field the camera travels through while scrolling
@@ -57,7 +104,7 @@ export function startScene(canvas: HTMLCanvasElement) {
   fieldGeometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
   const field = new THREE.Points(
     fieldGeometry,
-    new THREE.PointsMaterial({ size: 0.055, vertexColors: true, transparent: true, opacity: 0.7, depthWrite: false, blending: THREE.AdditiveBlending }),
+    new THREE.PointsMaterial({ size: 0.16, map: lightMap, vertexColors: true, transparent: true, opacity: 0.75, depthWrite: false, blending: THREE.AdditiveBlending }),
   )
   scene.add(field)
 
@@ -104,6 +151,9 @@ export function startScene(canvas: HTMLCanvasElement) {
     ringA.rotation.z = spin * 0.35
     ringB.rotation.y = -spin * 0.22
     core.rotation.y = -spin * 0.5
+    lightA.position.set(Math.cos(spin * 0.9) * 2.6, Math.sin(spin * 0.9) * 2.6, 0)
+    lightB.position.set(Math.cos(-spin * 0.6 + 2) * 3.1, Math.sin(-spin * 0.6 + 2) * 3.1, 0)
+    halo.material.opacity = 0.75 + Math.sin(spin * 1.4) * 0.15
     camera.position.z = 9 - p * 30
     orb.position.z = camera.position.z - 9 // the orb travels with the camera; the particles fly past
     camera.position.x = smooth.x * 0.5
