@@ -39,3 +39,77 @@ export async function shutterTransition(update: () => void) {
     cover = null
   }
 }
+
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/**
+ * Browsers without CSS scroll-driven animations (Safari, Firefox) get the same
+ * effects from IntersectionObserver and a scroll listener. Chromium keeps the
+ * pure-CSS version, and visitors who prefer reduced motion get neither.
+ */
+export function initScrollMotion(): () => void {
+  if (reducedMotion()) return () => {}
+  const cleanups: Array<() => void> = []
+
+  if (!CSS.supports('animation-timeline: view()') && 'IntersectionObserver' in window) {
+    const root = document.documentElement
+    root.classList.add('io-reveal')
+    const io = new IntersectionObserver(
+      (entries) => {
+        let n = 0
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue
+          const el = entry.target as HTMLElement
+          el.style.transitionDelay = `${Math.min(n++, 6) * 70}ms`
+          el.classList.add('is-in')
+          io.unobserve(el)
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
+    )
+    let queued = false
+    const scan = () => {
+      queued = false
+      document
+        .querySelectorAll('[data-reveal]:not(.is-in), [data-reveal-img]:not(.is-in)')
+        .forEach((el) => io.observe(el))
+    }
+    scan()
+    // Project pages and the work filter add elements after the first render.
+    const mo = new MutationObserver(() => {
+      if (queued) return
+      queued = true
+      requestAnimationFrame(scan)
+    })
+    mo.observe(document.body, { childList: true, subtree: true })
+    cleanups.push(() => {
+      io.disconnect()
+      mo.disconnect()
+      root.classList.remove('io-reveal')
+    })
+  }
+
+  if (!CSS.supports('animation-timeline: scroll()')) {
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const bar = document.querySelector<HTMLElement>('.progress-bar span')
+      if (!bar) return
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      bar.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    update()
+    cleanups.push(() => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (frame) cancelAnimationFrame(frame)
+    })
+  }
+
+  return () => cleanups.forEach((fn) => fn())
+}

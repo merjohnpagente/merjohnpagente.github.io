@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSnake } from './useSnake'
+import { useCountUp, useInView } from './useInView'
 
 type Day = { date: string; count: number; level: number }
 type Year = { year: number; total: number; days: Day[] }
@@ -48,7 +49,13 @@ function streaks(days: Day[]) {
   return { current, longest }
 }
 
+function CountUp({ value, play, locale = false }: { value: number; play: boolean; locale?: boolean }) {
+  const shown = useCountUp(value, play)
+  return <>{locale ? shown.toLocaleString('en-US') : shown}</>
+}
+
 export default function Contributions() {
+  const [panelRef, panelIn] = useInView<HTMLDivElement>(0.15)
   const [data, setData] = useState<Data | null>(null)
   const [failed, setFailed] = useState(false)
   const [selected, setSelected] = useState<number | null>(null)
@@ -95,10 +102,10 @@ export default function Contributions() {
 
   return (
     <section className="info-section" id="github">
-      <p className="eyebrow">GitHub</p>
-      <h2>My contributions</h2>
+      <p className="eyebrow" data-reveal>GitHub</p>
+      <h2 data-reveal>My contributions</h2>
 
-      <div className="gh-panel">
+      <div className={`gh-panel${panelIn ? ' is-in' : ''}`} ref={panelRef} data-reveal>
         {data && view ? (
           <>
             <div className="gh-years" role="group" aria-label="Year">
@@ -110,11 +117,11 @@ export default function Contributions() {
             </div>
 
             <dl className="gh-summary">
-              <div><dt>Contributions in {period}</dt><dd>{view.total.toLocaleString('en-US')}</dd></div>
+              <div><dt>Contributions in {period}</dt><dd><CountUp key={view.year} value={view.total} play={panelIn} locale /></dd></div>
               {isLatest && (
-                <div><dt>Current streak</dt><dd>{streaks(view.days).current}<small> days</small></dd></div>
+                <div><dt>Current streak</dt><dd><CountUp key={view.year} value={streaks(view.days).current} play={panelIn} /><small> days</small></dd></div>
               )}
-              <div><dt>Longest streak</dt><dd>{streaks(view.days).longest}<small> days</small></dd></div>
+              <div><dt>Longest streak</dt><dd><CountUp key={view.year} value={streaks(view.days).longest} play={panelIn} /><small> days</small></dd></div>
             </dl>
 
             <div className="gh-scroll" ref={scroller} tabIndex={0} role="img"
@@ -130,7 +137,7 @@ export default function Contributions() {
                     <span key={day.date} className="gh-day"
                       data-level={snake.eaten.has(i + offset) ? 0 : day.level}
                       data-snake={snake.body.get(i + offset)}
-                      style={i === 0 ? { gridRowStart: offset + 1 } : undefined}
+                      style={{ '--col': Math.floor((i + offset) / 7), ...(i === 0 ? { gridRowStart: offset + 1 } : null) } as React.CSSProperties}
                       title={`${day.count} contribution${day.count === 1 ? '' : 's'} on ${format(day.date, { month: 'short', day: 'numeric', year: 'numeric' })}`} />
                   ))}
                 </div>

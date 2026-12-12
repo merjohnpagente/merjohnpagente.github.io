@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { shutterTransition } from './motion'
+import { initScrollMotion, shutterTransition } from './motion'
 import scriptRaw from './script.js?raw'
 import Contributions from './Contributions'
 import ProjectPage, { MissingProject } from './ProjectPage'
@@ -23,6 +23,8 @@ function App() {
   const project = projectId ? getProject(projectId) : null
   useHeroDrift(!projectId)
   useHalftonePortrait(!projectId)
+
+  useEffect(() => initScrollMotion(), [])
 
   useEffect(() => {
     let current = window.location.hash
