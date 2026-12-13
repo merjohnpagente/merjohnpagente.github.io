@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { afterSplash } from './splash'
 
 /** Fixed 3D background. three.js loads in its own chunk so the page shows first. */
 export default function Scene3D() {
@@ -9,13 +10,19 @@ export default function Scene3D() {
     if (!canvas) return
     let stop: (() => void) | undefined
     let cancelled = false
-    import('./scene3d')
-      .then((m) => {
-        if (!cancelled) stop = m.startScene(canvas)
-      })
-      .catch(() => canvas.remove()) // no WebGL: the page looks as before
+    // Wait for the intro splash to finish so it stays smooth.
+    const cancelWait = afterSplash(() => {
+      import('./scene3d')
+        .then((m) => {
+          if (cancelled) return
+          stop = m.startScene(canvas)
+          canvas.classList.add('is-on')
+        })
+        .catch(() => canvas.remove()) // no WebGL: the page looks as before
+    })
     return () => {
       cancelled = true
+      cancelWait()
       stop?.()
     }
   }, [])

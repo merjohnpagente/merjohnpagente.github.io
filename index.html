@@ -43,29 +43,29 @@
       html.splashing .splash {
         display: block; position: fixed; inset: 0; z-index: 1000; overflow: hidden; cursor: pointer;
         color: #f3ede1; font-family: Roboto, system-ui, sans-serif; text-transform: uppercase;
-        animation: splashGone 0s linear 3.3s forwards;
+        animation: splashGone 0s linear 3.3s forwards; contain: layout paint;
       }
       /* Five shutters, each with an orange trailing edge. */
       .splash__cols { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); }
-      .splash__cols b { position: relative; background: #0a0a0a; box-shadow: 0 0 0 1px #0a0a0a; animation: splashShutter .75s cubic-bezier(.76, 0, .24, 1) calc(2.2s + var(--i) * 70ms) forwards; }
+      .splash__cols b { position: relative; background: #0a0a0a; box-shadow: 0 0 0 1px #0a0a0a; will-change: transform; animation: splashShutter .75s cubic-bezier(.76, 0, .24, 1) calc(2.2s + var(--i) * 70ms) forwards; }
       .splash__cols b::after { content: ''; position: absolute; top: 100%; left: -1px; right: -1px; height: 14vh; background: linear-gradient(#f4913f, #d1621f); }
-      .splash__inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; animation: splashOut .4s cubic-bezier(.7, 0, .84, 0) 2.05s forwards; }
+      .splash__inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; will-change: transform, opacity; animation: splashOut .4s cubic-bezier(.7, 0, .84, 0) 2.05s forwards; }
       .splash__name { display: flex; flex-direction: column; align-items: center; font-size: clamp(3.2rem, 15vw, 11rem); font-weight: 700; line-height: .95; letter-spacing: -.02em; perspective: 800px; }
       .splash__word { display: flex; }
-      .splash__word i { position: relative; font-style: normal; color: transparent; -webkit-text-stroke: 1px #f3ede1; transform-origin: 50% 100%; animation: splashLetter .9s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 45ms) both; }
+      .splash__word i { position: relative; font-style: normal; color: transparent; -webkit-text-stroke: 1px #f3ede1; transform-origin: 50% 100%; will-change: transform, opacity; animation: splashLetter .9s cubic-bezier(.16, 1, .3, 1) calc(var(--i) * 45ms) both; }
       /* Solid fill wipes up through each outlined letter. */
       .splash__word i::after { content: attr(data-c); position: absolute; inset: 0; color: #f3ede1; -webkit-text-stroke: 0; clip-path: inset(100% 0 0 0); animation: splashFill .55s cubic-bezier(.65, 0, .35, 1) calc(.75s + var(--i) * 45ms) forwards; }
       .splash__word + .splash__word i { -webkit-text-stroke-color: #f4913f; }
       .splash__word + .splash__word i::after { color: #f4913f; }
       .splash__tag { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1rem; padding: 0 1rem; font-size: clamp(.75rem, 2vw, 1rem); font-weight: 400; letter-spacing: .3em; }
-      .splash__tag span { animation: splashTag .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.8s + var(--i) * .25s); }
-      .splash__line { position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: #f4913f; transform-origin: left; animation: splashLine 1.9s cubic-bezier(.65, 0, .35, 1) both; }
+      .splash__tag span { will-change: transform, opacity; animation: splashTag .6s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(.8s + var(--i) * .25s); }
+      .splash__line { will-change: transform; position: absolute; left: 0; bottom: 0; width: 100%; height: 4px; background: #f4913f; transform-origin: left; animation: splashLine 1.9s cubic-bezier(.65, 0, .35, 1) both; }
       @property --pct { syntax: '<integer>'; initial-value: 100; inherits: false; }
       @keyframes splashLetter { from { opacity: 0; transform: translateY(60%) rotateX(-90deg); } }
       @keyframes splashFill { to { clip-path: inset(0 0 0 0); } }
-      @keyframes splashTag { from { opacity: 0; transform: translateY(14px); filter: blur(8px); } }
+      @keyframes splashTag { from { opacity: 0; transform: translateY(14px); } }
       @keyframes splashLine { from { transform: scaleX(0); } }
-      @keyframes splashOut { to { opacity: 0; transform: translateY(-60px) scale(1.06); filter: blur(10px); } }
+      @keyframes splashOut { to { opacity: 0; transform: translateY(-60px) scale(1.06); } }
       @keyframes splashShutter { to { transform: translateY(calc(-100% - 15vh)); } }
       @keyframes splashGone { to { visibility: hidden; } }
       @media (prefers-reduced-motion: reduce) {
