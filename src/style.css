@@ -1007,6 +1007,9 @@ p { margin: 0; }
 /* Hold the hero entrance until the splash curtain lifts. */
 html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub, .hero-brand) { animation-play-state: paused; }
 
+/* Don't animate the page while the splash is covering it. */
+html.splashing:not(.splash-lifting) :is(.bg-fx *, .marquee__track) { animation-play-state: paused; }
+
 /* Filter transition */
 ::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.16, 1, .3, 1); }
 
@@ -1124,9 +1127,9 @@ html.splashing:not(.splash-lifting) :is(.hero-line, .hero-figure-wrap, .hero-sub
 .hero-dots { position: absolute; pointer-events: none; }
 
 /* ========== 3D BACKGROUND ========== */
-.scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
-.scene3d.is-on { opacity: .75; }
-@media (max-width: 860px) { .scene3d.is-on { opacity: .4; } }
+.scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: 0; filter: blur(5px); transition: opacity 1.2s ease; }
+.scene3d.is-on { opacity: .5; }
+@media (max-width: 860px) { .scene3d.is-on { opacity: .3; } }
 
 
 /* ========== SCROLL MOTION ADDITIONS ========== */

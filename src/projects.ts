@@ -45,7 +45,8 @@ export const PROJECTS: Project[] = [
             'Tap the grass to move the warrior',
             'Pixel-art kingdom',
         ],
-        demo: null,
+        demo: 'https://merjohnpagente.github.io/tiny-kingdom-site/',
+        demoLabel: 'Live Page',
         source: null,
     },
     {
