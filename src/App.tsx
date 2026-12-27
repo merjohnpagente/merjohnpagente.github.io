@@ -175,7 +175,7 @@ function App() {
                         <li role="none"><a role="menuitem" href="#work">Projects</a></li>
                         <li role="none"><a role="menuitem" href="#stats">By the Numbers</a></li>
                         <li role="none"><a role="menuitem" href="#github">GitHub Activity</a></li>
-                        <li role="none"><a role="menuitem" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+                        <li role="none"><a role="menuitem" href="assets/resume.pdf" download="Merjohn-Pagente-Resume.pdf">Resume (PDF)</a></li>
                     </ul>
                 </div>
 
@@ -210,7 +210,7 @@ function App() {
                     <li role="none"><a role="menuitem" href="#work">Projects</a></li>
                     <li role="none"><a role="menuitem" href="#stats">By the Numbers</a></li>
                     <li role="none"><a role="menuitem" href="#github">GitHub Activity</a></li>
-                    <li role="none"><a role="menuitem" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></li>
+                    <li role="none"><a role="menuitem" href="assets/resume.pdf" download="Merjohn-Pagente-Resume.pdf">Resume (PDF)</a></li>
                 </ul>
             </div>
 
