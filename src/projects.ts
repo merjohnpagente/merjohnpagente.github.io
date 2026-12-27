@@ -18,8 +18,8 @@ export type Project = {
     fit?: 'contain' | 'cover'
     demoLabel?: string
     about: string
-    stack: string[]
-    backend: ProjectBackend
+    stack?: string[]
+    backend?: ProjectBackend
     meta: ProjectMeta[]
     features: string[]
     demo: string | null
@@ -27,6 +27,27 @@ export type Project = {
 }
 
 export const PROJECTS: Project[] = [
+    {
+        id: 'tiny-kingdom',
+        title: 'Tiny Kingdom',
+        tag: 'Mobile App',
+        image: 'assets/tinykingdom.png',
+        summary: 'A pixel-art Android game: hold the castle for as long as you can.',
+        fit: 'contain',
+        about: 'Tiny Kingdom is a pixel-art game for Android where the goal is to hold the castle for as long as you can. You tap the grass to move your warrior around the kingdom. It is free to download as an APK.',
+        meta: [
+            { label: 'Type', value: 'Mobile Game' },
+            { label: 'Platform', value: 'Android' },
+            { label: 'Download', value: 'Free APK, 46 MB' },
+        ],
+        features: [
+            'Defend the castle for as long as you can',
+            'Tap the grass to move the warrior',
+            'Pixel-art kingdom',
+        ],
+        demo: null,
+        source: null,
+    },
     {
         id: 'synctimer',
         title: 'SyncTimer',
@@ -385,7 +406,7 @@ export const PROJECTS: Project[] = [
             'Database backup and restore from the app',
             'Responsive layout for phone and desktop',
         ],
-        demo: null,
+        demo: 'https://barangaymigcanaway.vercel.app/',
         source: null,
     },
     {

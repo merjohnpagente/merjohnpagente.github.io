@@ -414,6 +414,23 @@ function App() {
             </div>
 
             <div className={showAll ? 'work-grid is-open' : 'work-grid'}>
+                <article className="work-card" data-category="mobile" data-reveal>
+                    <div className="work-card__thumb">
+                        <img src="assets/tinykingdom.png" alt="Tiny Kingdom" loading="lazy" className="is-contain" />
+                        <div className="work-card__placeholder" aria-hidden="true">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#47abab" strokeWidth="1.5"><path d="M4 20V6h3v3h3V6h4v3h3V6h3v14z"/><path d="M10 20v-5h4v5"/></svg>
+                            <span>Tiny Kingdom</span>
+                        </div>
+                    </div>
+                    <span className="work-card__tag">Mobile App</span>
+                    <h3>Tiny Kingdom</h3>
+                    <p>A pixel-art Android game: hold the castle for as long as you can.</p>
+                    <a className="work-about-link" href="#/project/tiny-kingdom">
+                        <span>About this project</span>
+                        <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
+                    </a>
+                </article>
+
                 <article className="work-card" data-category="web" data-reveal>
                     <div className="work-card__thumb">
                         <img src="assets/synctimer.png" alt="SyncTimer" loading="lazy" />
@@ -609,6 +626,9 @@ function App() {
                         <span>About this project</span>
                         <span className="work-about-link__icon" aria-hidden="true"><ArrowRightIcon width="12" height="12" /></span>
                     </a>
+                    <div className="work-card__links">
+                        <a href="https://barangaymigcanaway.vercel.app/" target="_blank" rel="noopener" className="btn-work">Live Demo ↗</a>
+                    </div>
                 </article>
 
                 <article className="work-card" data-category="website" data-reveal>

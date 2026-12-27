@@ -60,6 +60,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
                 </div>
 
                 <aside className="project-detail-side">
+                    {project.stack && (
                     <section className="project-panel">
                         <h2 className="project-panel__title">Tech stack</h2>
                         <ul className="project-stack">
@@ -68,7 +69,9 @@ export default function ProjectPage({ project }: ProjectPageProps) {
                             ))}
                         </ul>
                     </section>
+                    )}
 
+                    {project.backend && (
                     <section className="project-panel project-panel--backend">
                         <h2 className="project-panel__title">Backend</h2>
                         <h3 className="project-backend__name">{project.backend.name}</h3>
@@ -79,6 +82,7 @@ export default function ProjectPage({ project }: ProjectPageProps) {
                             ))}
                         </ul>
                     </section>
+                    )}
 
                     <section className="project-panel">
                         <h2 className="project-panel__title">Project details</h2>
